@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="description" content="Олег Маковский — веб-разработчик: MODX, WordPress, OpenCart, PHP, JavaScript, SEO.">
+        <title>Олег Маковский — веб-разработчик</title>
+        <style>
+            :root {
+                --bg: #f5f7fb;
+                --ink: #172338;
+                --muted: #637087;
+                --blue: #2865d8;
+                --pale: #eaf1ff;
+                --orange: #f29a4a;
+                --line: #e2e8f1
+            }
+
+            * {
+                box-sizing: border-box
+            }
+
+            html {
+                scroll-behavior: smooth
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--ink);
+                font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif
+            }
+
+            .wrap {
+                width: min(1120px, calc(100% - 36px));
+                margin: auto
+            }
+
+            header {
+                padding: 22px 0
+            }
+
+            .nav {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 20px
+            }
+
+            .brand {
+                font-weight: 850;
+                text-decoration: none;
+                display: flex;
+                gap: 10px;
+                align-items: center
+            }
+
+            .mark {
+                background: var(--blue);
+                color: white;
+                border-radius: 12px;
+                padding: 8px 10px
+            }
+
+            .nav a {
+                color: var(--muted);
+                text-decoration: none;
+                font-size: 14px;
+                margin-left: 16px
+            }
+
+            .hero {
+                padding: 65px 0 72px
+            }
+
+            .hero-grid {
+                display: grid;
+                grid-template-columns: 1.2fr .8fr;
+                gap: 48px;
+                align-items: center
+            }
+
+            .pill {
+                display: inline-block;
+                background: white;
+                border: 1px solid var(--line);
+                padding: 7px 13px;
+                border-radius: 30px;
+                color: var(--muted);
+                font-size: 13px
+            }
+
+            .kicker {
+                color: var(--blue);
+                font-weight: 850;
+                text-transform: uppercase;
+                letter-spacing: .12em;
+                font-size: 12px;
+                margin-top: 24px
+            }
+
+            h1 {
+                font-size: clamp(42px, 6vw, 70px);
+                line-height: 1.04;
+                letter-spacing: -.06em;
+                margin: 14px 0 20px
+            }
+
+            h1 span {
+                color: var(--blue)
+            }
+
+            .lead {
+                font-size: 18px;
+                color: var(--muted);
+                max-width: 650px
+            }
+
+            .buttons {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin-top: 25px
+            }
+
+            .btn {
+                display: inline-block;
+                padding: 12px 17px;
+                border-radius: 12px;
+                text-decoration: none;
+                font-weight: 750
+            }
+
+            .primary {
+                background: var(--blue);
+                color: white
+            }
+
+            .secondary {
+                background: white;
+                border: 1px solid var(--line)
+            }
+
+            .panel {
+                padding: 27px;
+                border: 1px solid var(--line);
+                border-radius: 26px;
+                background: linear-gradient(145deg, #fff, #edf3ff);
+                box-shadow: 0 14px 40px #1830560d
+            }
+
+            .panel h2 {
+                font-size: 27px;
+                line-height: 1.2;
+                margin: 10px 0 20px
+            }
+
+            .stats {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px
+            }
+
+            .stat {
+                background: white;
+                padding: 15px;
+                border: 1px solid var(--line);
+                border-radius: 15px
+            }
+
+            .stat strong {
+                display: block;
+                color: var(--blue);
+                font-size: 24px
+            }
+
+            .stat small {
+                color: var(--muted)
+            }
+
+            section.content {
+                padding: 60px 0
+            }
+
+            .heading {
+                display: flex;
+                justify-content: space-between;
+                align-items: end;
+                gap: 24px;
+                margin-bottom: 25px
+            }
+
+            h2 {
+                font-size: clamp(30px, 4vw, 43px);
+                line-height: 1.12;
+                letter-spacing: -.05em;
+                margin: 8px 0
+            }
+
+            .note {
+                max-width: 420px;
+                color: var(--muted)
+            }
+
+            .filters {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin-bottom: 20px
+            }
+
+            .filter {
+                border: 1px solid var(--line);
+                background: white;
+                color: var(--muted);
+                border-radius: 30px;
+                padding: 8px 13px;
+                cursor: pointer
+            }
+
+            .filter.active {
+                background: var(--pale);
+                color: var(--blue);
+                border-color: #c5d6ff
+            }
+
+            .cards {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 17px
+            }
+
+            .card {
+                background: white;
+                border: 1px solid var(--line);
+                border-radius: 20px;
+                padding: 21px;
+                display: flex;
+                flex-direction: column;
+                min-height: 255px;
+                transition: .2s
+            }
+
+            .card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 14px 35px #18305610
+            }
+
+            .card[hidden] {
+                display: none
+            }
+
+            .top {
+                display: flex;
+                justify-content: space-between;
+                gap: 10px;
+                align-items: center;
+                margin-bottom: 22px
+            }
+
+            .icon {
+                background: var(--pale);
+                color: var(--blue);
+                padding: 10px;
+                border-radius: 13px;
+                font-weight: 850
+            }
+
+            .type {
+                font-size: 10px;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+                color: var(--muted);
+                text-align: right
+            }
+
+            .card h3 {
+                font-size: 19px;
+                line-height: 1.25;
+                margin: 0 0 9px;
+                letter-spacing: -.03em
+            }
+
+            .card p {
+                font-size: 14px;
+                color: var(--muted);
+                margin: 0 0 20px
+            }
+
+            .card a {
+                margin-top: auto;
+                padding-top: 13px;
+                border-top: 1px solid var(--line);
+                color: var(--blue);
+                font-weight: 800;
+                text-decoration: none;
+                font-size: 13px
+            }
+
+            .about {
+                display: grid;
+                grid-template-columns: .8fr 1.2fr;
+                gap: 38px
+            }
+
+            .dark {
+                background: var(--ink);
+                color: white;
+                border-radius: 24px;
+                padding: 26px
+            }
+
+            .dark p {
+                color: #c7d0df
+            }
+
+            .skills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-top: 18px
+            }
+
+            .skill {
+                background: white;
+                border: 1px solid var(--line);
+                padding: 7px 11px;
+                border-radius: 9px;
+                font-size: 13px;
+                font-weight: 700;
+                color: #465570
+            }
+
+            .services {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px
+            }
+
+            .service {
+                background: white;
+                border: 1px solid var(--line);
+                padding: 18px;
+                border-radius: 16px
+            }
+
+            .service b {
+                color: var(--orange);
+                font-size: 12px
+            }
+
+            .service h3 {
+                margin: 7px 0
+            }
+
+            .service p {
+                color: var(--muted);
+                font-size: 14px;
+                margin: 0
+            }
+
+            .contact {
+                padding: 15px 0 65px
+            }
+
+            .contactbox {
+                background: var(--pale);
+                border: 1px solid #d6e2ff;
+                border-radius: 25px;
+                padding: 32px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 25px
+            }
+
+            .contactbox p {
+                color: var(--muted)
+            }
+
+            footer {
+                border-top: 1px solid var(--line);
+                padding: 22px 0;
+                color: var(--muted);
+                font-size: 13px
+            }
+
+            @media(max-width:820px) {
+
+                .hero-grid,
+                .about {
+                    grid-template-columns: 1fr
+                }
+
+                .cards {
+                    grid-template-columns: repeat(2, 1fr)
+                }
+
+                .heading {
+                    display: block
+                }
+
+                .contactbox {
+                    align-items: flex-start;
+                    flex-direction: column
+                }
+            }
+
+            @media(max-width:560px) {
+                .hero {
+                    padding: 35px 0 45px
+                }
+
+                h1 {
+                    font-size: 43px
+                }
+
+                .lead {
+                    font-size: 16px
+                }
+
+                .cards,
+                .services {
+                    grid-template-columns: 1fr
+                }
+
+                .nav a {
+                    margin-left: 8px;
+                    font-size: 12px
+                }
+
+                .contactbox {
+                    padding: 23px
+                }
+
+                .content {
+                    padding: 45px 0 !important
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="wrap nav"><a class="brand" href="#top"><span class="mark">ОМ</span> Олег Маковский</a>
+                <nav><a href="#projects">Проекты</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
+            </div>
+        </header>
+        <main id="top">
+            <section class="hero">
+                <div class="wrap hero-grid">
+                    <div><span class="pill">● Открыт к интересным задачам</span>
+                        <div class="kicker">Веб-разработка · MODX · SEO</div>
+                        <h1>Создаю сайты.<br><span>Решаю задачи.</span></h1>
+                        <p class="lead">Олег Маковский — веб-разработчик с опытом более 10 лет. Разрабатываю и поддерживаю сайты для бизнеса: от верстки и CMS до нестандартного функционала, интеграций и технической оптимизации.</p>
+                        <div class="buttons"><a class="btn primary" href="#projects">Смотреть проекты ↘</a><a class="btn secondary" href="https://t.me/olegi808" target="_blank" rel="noopener">Telegram ↗</a></div>
+                    </div>
+                    <aside class="panel">
+                        <div class="kicker" style="margin:0">Коротко обо мне</div>
+                        <h2>От идеи и макета — до работающего сайта</h2>
+                        <div class="stats">
+                            <div class="stat"><strong>10+</strong><small>лет в веб-разработке</small></div>
+                            <div class="stat"><strong>30+</strong><small>сайтов для сети отелей</small></div>
+                            <div class="stat"><strong>Full-cycle</strong><small>разработка и поддержка</small></div>
+                            <div class="stat"><strong>SEO</strong><small>техническая оптимизация</small></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+            <section class="content" id="projects">
+                <div class="wrap">
+                    <div class="heading">
+                        <div>
+                            <div class="kicker" style="margin:0">Избранные работы</div>
+                            <h2>Проекты, над которыми работал</h2>
+                        </div>
+                        <p class="note">Разные отрасли и задачи: от гостиниц и ресторанов до каталогов, интернет-магазинов и корпоративных проектов.</p>
+                    </div>
+                    <div class="filters"><button class="filter active" data-filter="all">Все проекты</button><button class="filter" data-filter="hospitality">Отели и рестораны</button><button class="filter" data-filter="business">Бизнес и услуги</button><button class="filter" data-filter="commerce">Каталоги и магазины</button><button class="filter" data-filter="it">IT-проекты</button></div>
+                    <div class="cards">
+                        <article class="card" data-category="business">
+                            <div class="top"><span class="icon">OS</span><span class="type">Медицина · Услуги</span></div>
+                            <h3>Стоматология Оксаны Щепкиной</h3>
+                            <p>Сайт клиники: направления лечения, специалисты, карточки услуг и формы записи на прием.</p><a href="https://xn----7sbabysjexfcsu0j.xn--p1ai/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                        </article>
+                        <article class="card" data-category="commerce">
+                            <div class="top"><span class="icon">ЭР</span><span class="type">Автомобили · Каталог</span></div>
+                            <h3>Электричка.Рус</h3>
+                            <p>Каталог электромобилей и гибридов с фильтрами, карточками автомобилей и формами заявок.</p><a href="https://xn--80ajjhbc1bp1czc.xn--p1acf/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                        </article>
+                        <article class="card" data-category="hospitality">
+                            <div class="top"><span class="icon">GL</span><span class="type">Отель · Hospitality</span></div>
+                            <h3>Grace Lazure</h3>
+                            <p>Сайт SPA-отеля на побережье: презентация отеля, инфраструктуры и размещения.</p><a href="https://grace-lazure.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                        </article>
+                        <article class="card" data-category="hospitality">
+                            <div class="top"><span class="icon">RT</span><span class="type">Ресторан · Бар</span></div>
+                            <h3>Grace Roof Top</h3>
+                            <p>Сайт rooftop-бара с акцентом на атмосферу, вид на море и презентацию площадки.</p><a href="https://grace-rooftop.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                        </article>
+                        <article class="card" data-category="it">
+                            <div class="top"><span class="icon">AL</span><span class="type">IT · B2B</span></div>
+                            <h3>Astra Linux — IT Albion</h3>
+                            <p>Коммерческая страница IT-направления, посвященная решениям на базе Astra Linux.</p><a href="https://astra.it-albion.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                        </article>
+                        <article class="card" data-category="it">
+                            <div class="top"><span class="icon">MO</span><span class="type">IT · Сервис</span></div>
+                            <h3>My Office</h3>
+                            <p>Веб-проект IT Albion для презентации сервиса и его возможностей для клиентов.</p><a href="https://my-office.it-albion.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                        </article>
+                        <article class="card" data-category="hospitality">
+                            <div class="top"><span class="icon">SP</span><span class="type">Отель · Гагра</span></div>
+                            <h3>Sun Palace Gagra</h3>
+                            <p>Официальный сайт отеля: информация об объекте, размещении и отдыхе для гостей.</p><a href="https://sungagra.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                        </article>
+                        <article class="card" data-category="commerce">
+                            <div class="top"><span class="icon">KB</span><span class="type">Интернет-магазин</span></div>
+                            <h3>Королевский бра-салон</h3>
+                            <p>Коммерческий сайт с каталогом товаров и пользовательскими сценариями выбора и заказа.</p><a href="https://zhannabust.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                        </article>
+                        <article class="card" data-category="business">
+                            <div class="top"><span class="icon">К</span><span class="type">Услуги · Прачечная</span></div>
+                            <h3>Химчистка «Карнелия»</h3>
+                            <p>Сайт компании по химчистке и уходу за одеждой с описанием услуг для клиентов.</p><a href="https://saratov-stirka.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                        </article>
+                        <article class="card" data-category="business">
+                            <div class="top"><span class="icon">M</span><span class="type">Бренд · Коммерция</span></div>
+                            <h3>Morkwa</h3>
+                            <p>Коммерческий веб-проект. Посмотрите сайт, чтобы ознакомиться с актуальной подачей бренда.</p><a href="https://morkwa.com/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="content" id="about">
+                <div class="wrap about">
+                    <div>
+                        <div class="kicker" style="margin:0">Подход к работе</div>
+                        <h2>Не только верстка — весь сайт целиком</h2>
+                        <p class="note">Могу подключиться на разных этапах: собрать сайт по макету, доработать существующий проект, реализовать функциональность или заняться технической стороной и продвижением.</p>
+                        <div class="skills"><span class="skill">MODX</span><span class="skill">WordPress</span><span class="skill">OpenCart</span><span class="skill">PHP</span><span class="skill">JavaScript</span><span class="skill">HTML / CSS</span><span class="skill">MySQL</span><span class="skill">SEO</span><span class="skill">Figma</span><span class="skill">Яндекс Метрика</span></div>
+                    </div>
+                    <div class="services">
+                        <article class="service"><b>01 / DEVELOPMENT</b>
+                            <h3>Разработка сайтов</h3>
+                            <p>Сборка по макету, адаптивная верстка, шаблоны и нестандартный функционал на CMS.</p>
+                        </article>
+                        <article class="service"><b>02 / CUSTOM</b>
+                            <h3>Функциональность и интеграции</h3>
+                            <p>Формы, каталоги, мультиязычность, календари и логика под задачу.</p>
+                        </article>
+                        <article class="service"><b>03 / SUPPORT</b>
+                            <h3>Поддержка и оптимизация</h3>
+                            <p>Исправление ошибок, обновления, миграции, хостинг, безопасность и скорость.</p>
+                        </article>
+                        <article class="service"><b>04 / SEO</b>
+                            <h3>Техническое SEO</h3>
+                            <p>Семантика, индексация, техническая оптимизация, аналитика и структура сайта.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="contact" id="contacts">
+                <div class="wrap contactbox">
+                    <div>
+                        <div class="kicker" style="margin:0">Есть задача?</div>
+                        <h2>Давайте обсудим ваш проект</h2>
+                        <p>Напишите мне — обсудим задачу, сроки и возможные решения.</p>
+                    </div>
+                    <div class="buttons"><a class="btn primary" href="https://t.me/olegi808" target="_blank" rel="noopener">Telegram ↗</a></div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <div class="wrap">© <span id="year"></span> Олег Маковский · Веб-разработка</div>
+        </footer>
+        <script>
+            document.getElementById('year').textContent = new Date().getFullYear();
+            var buttons = document.querySelectorAll('.filter'),
+                cards = document.querySelectorAll('.card');
+            buttons.forEach(function(b) {
+                b.addEventListener('click', function() {
+                    var f = b.getAttribute('data-filter');
+                    buttons.forEach(function(x) {
+                        x.classList.toggle('active', x === b)
+                    });
+                    cards.forEach(function(c) {
+                        c.hidden = f !== 'all' && c.getAttribute('data-category') !== f
+                    })
+                })
+            });
+        </script>
+    </body>
+</html>
