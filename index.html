@@ -1,592 +1,1113 @@
 <!doctype html>
-<html lang="ru">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <meta name="description" content="Олег Маковский — веб-разработчик: MODX, WordPress, OpenCart, PHP, JavaScript, SEO.">
-        <title>Олег Маковский — веб-разработчик</title>
-        <style>
-            :root {
-                --bg: #f5f7fb;
-                --ink: #172338;
-                --muted: #637087;
-                --blue: #2865d8;
-                --pale: #eaf1ff;
-                --orange: #f29a4a;
-                --line: #e2e8f1
-            }
+<html lang="ru" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Олег Маковский — веб-разработчик</title>
+    <meta name="description" content="Олег Маковский — веб-разработчик: MODX, WordPress, OpenCart, PHP, JavaScript, SEO. Разработка, доработка и поддержка сайтов для бизнеса.">
+    <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0c1220" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Олег Маковский — веб-разработчик">
+    <meta property="og:description" content="Создаю сайты. Решаю задачи. MODX, WordPress, OpenCart, PHP, SEO.">
+    <meta property="og:url" content="https://olegi808.github.io/portfolio/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232865d8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='white'%3E%D0%9E%D0%9C%3C/text%3E%3C/svg%3E">
 
-            * {
-                box-sizing: border-box
-            }
+    <!-- Тема ставится до отрисовки, чтобы не было «вспышки» светлой темы -->
+    <script>
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (e) {}
+            var theme = stored === 'light' || stored === 'dark'
+                ? stored
+                : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })();
+    </script>
 
-            html {
-                scroll-behavior: smooth
-            }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
 
-            body {
-                margin: 0;
-                background: var(--bg);
-                color: var(--ink);
-                font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif
-            }
+    <style>
+        /* ---------- Токены ---------- */
+        :root,
+        [data-bs-theme="light"] {
+            --brand: #2865d8;
+            --brand-rgb: 40, 101, 216;
+            --brand-2: #6b4ce6;
+            --accent: #f29a4a;
+            --page-bg: #f5f7fb;
+            --surface: #ffffff;
+            --surface-2: #eef3fc;
+            --ink: #172338;
+            --muted: #5d6a80;
+            --line: #e2e8f1;
+            --shadow: 0 18px 45px rgba(24, 48, 86, .08);
+            --shadow-hover: 0 24px 55px rgba(24, 48, 86, .14);
+            --nav-bg: rgba(245, 247, 251, .78);
+            --blob-opacity: .55;
 
-            .wrap {
-                width: min(1120px, calc(100% - 36px));
-                margin: auto
-            }
+            --bs-body-bg: var(--page-bg);
+            --bs-body-color: var(--ink);
+            --bs-secondary-color: var(--muted);
+            --bs-border-color: var(--line);
+            --bs-primary: var(--brand);
+            --bs-primary-rgb: var(--brand-rgb);
+            --bs-link-color: var(--brand);
+            --bs-link-color-rgb: var(--brand-rgb);
+            --bs-link-hover-color: #1d4fb0;
+            --bs-body-font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
 
-            header {
-                padding: 22px 0
-            }
+        [data-bs-theme="dark"] {
+            --brand: #5b8cff;
+            --brand-rgb: 91, 140, 255;
+            --brand-2: #9b82ff;
+            --accent: #ffb072;
+            --page-bg: #0c1220;
+            --surface: #131b2d;
+            --surface-2: #18223a;
+            --ink: #e7ecf5;
+            --muted: #98a4ba;
+            --line: #243049;
+            --shadow: 0 18px 45px rgba(0, 0, 0, .35);
+            --shadow-hover: 0 24px 60px rgba(0, 0, 0, .5);
+            --nav-bg: rgba(12, 18, 32, .75);
+            --blob-opacity: .35;
 
-            .nav {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 20px
-            }
+            --bs-body-bg: var(--page-bg);
+            --bs-body-color: var(--ink);
+            --bs-secondary-color: var(--muted);
+            --bs-border-color: var(--line);
+            --bs-link-color: var(--brand);
+            --bs-link-color-rgb: var(--brand-rgb);
+            --bs-link-hover-color: #84a9ff;
+        }
 
-            .brand {
-                font-weight: 850;
-                text-decoration: none;
-                display: flex;
-                gap: 10px;
-                align-items: center
-            }
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--page-bg);
+            color: var(--ink);
+            transition: background-color .35s ease, color .35s ease;
+            overflow-x: hidden;
+        }
+        ::selection { background: rgba(var(--brand-rgb), .25); }
+        section[id] { scroll-margin-top: 80px; }
 
-            .mark {
-                background: var(--blue);
-                color: white;
-                border-radius: 12px;
-                padding: 8px 10px
-            }
+        /* ---------- Типографика ---------- */
+        h1, h2, h3, .h-display { letter-spacing: -.035em; font-weight: 800; }
+        .display-title {
+            font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+            line-height: 1.04;
+        }
+        .section-title { font-size: clamp(1.85rem, 3.8vw, 2.7rem); line-height: 1.12; }
+        .text-gradient {
+            background: linear-gradient(100deg, var(--brand) 10%, var(--brand-2) 90%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .kicker {
+            color: var(--brand);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            font-size: .75rem;
+        }
+        .lead-text { font-size: 1.125rem; color: var(--muted); }
+        .text-muted-2 { color: var(--muted) !important; }
 
-            .nav a {
-                color: var(--muted);
-                text-decoration: none;
-                font-size: 14px;
-                margin-left: 16px
+        /* ---------- Навигация ---------- */
+        .site-nav {
+            background: var(--nav-bg);
+            backdrop-filter: saturate(160%) blur(14px);
+            -webkit-backdrop-filter: saturate(160%) blur(14px);
+            border-bottom: 1px solid transparent;
+            transition: border-color .3s ease, box-shadow .3s ease, padding .3s ease;
+            padding-top: .9rem;
+            padding-bottom: .9rem;
+        }
+        .site-nav.is-scrolled {
+            border-bottom-color: var(--line);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, .05);
+            padding-top: .55rem;
+            padding-bottom: .55rem;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: .65rem;
+            font-weight: 800;
+            color: var(--ink);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .brand:hover { color: var(--ink); }
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: .9rem;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            box-shadow: 0 8px 20px rgba(var(--brand-rgb), .35);
+            transition: transform .3s ease;
+        }
+        .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.05); }
+        .site-nav .nav-link {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: .95rem;
+            position: relative;
+            padding-left: .9rem !important;
+            padding-right: .9rem !important;
+        }
+        .site-nav .nav-link:hover,
+        .site-nav .nav-link.active { color: var(--ink); }
+        @media (min-width: 768px) {
+            .site-nav .nav-link::after {
+                content: "";
+                position: absolute;
+                left: .9rem; right: .9rem; bottom: .25rem;
+                height: 2px;
+                border-radius: 2px;
+                background: var(--brand);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform .3s ease;
             }
-
-            .hero {
-                padding: 65px 0 72px
-            }
-
-            .hero-grid {
-                display: grid;
-                grid-template-columns: 1.2fr .8fr;
-                gap: 48px;
-                align-items: center
-            }
-
-            .pill {
-                display: inline-block;
-                background: white;
+            .site-nav .nav-link:hover::after,
+            .site-nav .nav-link.active::after { transform: scaleX(1); }
+        }
+        .navbar-toggler { border: 1px solid var(--line); padding: .4rem .6rem; }
+        .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(var(--brand-rgb), .25); }
+        @media (max-width: 767.98px) {
+            .site-nav .navbar-collapse {
+                margin-top: .75rem;
+                padding: .5rem;
                 border: 1px solid var(--line);
-                padding: 7px 13px;
-                border-radius: 30px;
-                color: var(--muted);
-                font-size: 13px
+                border-radius: 1rem;
+                background: var(--surface);
+                box-shadow: var(--shadow);
             }
+            .site-nav .nav-link { padding: .7rem 1rem !important; border-radius: .7rem; }
+            .site-nav .nav-link.active { background: var(--surface-2); color: var(--brand); }
+        }
 
-            .kicker {
-                color: var(--blue);
-                font-weight: 850;
-                text-transform: uppercase;
-                letter-spacing: .12em;
-                font-size: 12px;
-                margin-top: 24px
-            }
+        /* Переключатель темы */
+        .theme-toggle {
+            width: 42px;
+            height: 42px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink);
+            position: relative;
+            overflow: hidden;
+            transition: border-color .25s ease, transform .25s ease;
+        }
+        .theme-toggle:hover { border-color: rgba(var(--brand-rgb), .5); transform: translateY(-1px); }
+        .theme-toggle:focus-visible { outline: 3px solid rgba(var(--brand-rgb), .45); outline-offset: 2px; }
+        .theme-toggle .bi {
+            position: absolute;
+            font-size: 1.1rem;
+            transition: transform .45s cubic-bezier(.5, -.4, .3, 1.4), opacity .3s ease;
+        }
+        .theme-toggle .bi-moon-stars-fill { transform: translateY(150%) rotate(-90deg); opacity: 0; }
+        [data-bs-theme="dark"] .theme-toggle .bi-sun-fill { transform: translateY(-150%) rotate(90deg); opacity: 0; }
+        [data-bs-theme="dark"] .theme-toggle .bi-moon-stars-fill { transform: none; opacity: 1; }
 
-            h1 {
-                font-size: clamp(42px, 6vw, 70px);
-                line-height: 1.04;
-                letter-spacing: -.06em;
-                margin: 14px 0 20px
-            }
+        /* ---------- Кнопки ---------- */
+        .btn { --bs-btn-font-weight: 700; border-radius: .85rem; padding: .8rem 1.2rem; }
+        .btn-brand {
+            --bs-btn-color: #fff;
+            --bs-btn-bg: var(--brand);
+            --bs-btn-border-color: var(--brand);
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-bg: var(--brand);
+            --bs-btn-hover-border-color: var(--brand);
+            --bs-btn-active-color: #fff;
+            --bs-btn-active-bg: var(--brand);
+            --bs-btn-active-border-color: var(--brand);
+            --bs-btn-focus-shadow-rgb: var(--brand-rgb);
+            background-image: linear-gradient(135deg, var(--brand), var(--brand-2));
+            box-shadow: 0 10px 24px rgba(var(--brand-rgb), .3);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .btn-brand:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(var(--brand-rgb), .4); }
+        .btn-ghost {
+            --bs-btn-color: var(--ink);
+            --bs-btn-bg: var(--surface);
+            --bs-btn-border-color: var(--line);
+            --bs-btn-hover-color: var(--brand);
+            --bs-btn-hover-bg: var(--surface);
+            --bs-btn-hover-border-color: rgba(var(--brand-rgb), .5);
+            --bs-btn-active-color: var(--brand);
+            --bs-btn-active-bg: var(--surface-2);
+            --bs-btn-active-border-color: var(--brand);
+            --bs-btn-focus-shadow-rgb: var(--brand-rgb);
+            transition: transform .25s ease, border-color .25s ease, color .25s ease;
+        }
+        .btn-ghost:hover { transform: translateY(-2px); }
+        .btn .bi-arrow-down-right,
+        .btn .bi-arrow-up-right { display: inline-block; transition: transform .25s ease; }
+        .btn:hover .bi-arrow-down-right { transform: translate(2px, 2px); }
+        .btn:hover .bi-arrow-up-right { transform: translate(2px, -2px); }
 
-            h1 span {
-                color: var(--blue)
-            }
+        /* ---------- Hero ---------- */
+        .hero { position: relative; padding: 4.5rem 0 5rem; }
+        .hero-bg {
+            position: absolute;
+            inset: -120px 0 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: var(--blob-opacity);
+            animation: float 16s ease-in-out infinite alternate;
+        }
+        .blob-1 { width: 420px; height: 420px; background: rgba(var(--brand-rgb), .55); top: 0; right: -80px; }
+        .blob-2 { width: 340px; height: 340px; background: var(--brand-2); top: 260px; left: -140px; opacity: calc(var(--blob-opacity) * .6); animation-delay: -6s; }
+        .blob-3 { width: 260px; height: 260px; background: var(--accent); top: 360px; right: 22%; opacity: calc(var(--blob-opacity) * .45); animation-delay: -10s; }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, 25px) scale(1.06); }
+            100% { transform: translate(20px, -20px) scale(.96); }
+        }
+        .grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(var(--line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line) 1px, transparent 1px);
+            background-size: 48px 48px;
+            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+            opacity: .5;
+        }
 
-            .lead {
-                font-size: 18px;
-                color: var(--muted);
-                max-width: 650px
-            }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: .4rem .9rem .4rem .7rem;
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: .82rem;
+            font-weight: 600;
+        }
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            position: relative;
+        }
+        .status-dot::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite;
+        }
+        @keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
 
-            .buttons {
-                display: flex;
-                gap: 12px;
-                flex-wrap: wrap;
-                margin-top: 25px
-            }
+        .glass-panel {
+            position: relative;
+            padding: 1.8rem;
+            border: 1px solid var(--line);
+            border-radius: 1.6rem;
+            background: linear-gradient(150deg, var(--surface), var(--surface-2));
+            box-shadow: var(--shadow);
+        }
+        .glass-panel::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(140deg, rgba(var(--brand-rgb), .55), transparent 40%, transparent 60%, rgba(var(--brand-rgb), .35));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .stat {
+            height: 100%;
+            background: var(--surface);
+            padding: 1rem;
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            transition: transform .3s ease, border-color .3s ease;
+        }
+        .stat strong {
+            display: block;
+            font-size: 1.55rem;
+            line-height: 1.2;
+            font-weight: 800;
+            color: var(--brand);
+            letter-spacing: -.02em;
+        }
+        .stat strong.word { font-size: clamp(1.05rem, 2.2vw, 1.3rem); padding: .15em 0; }
+        .stat small { color: var(--muted); font-size: .82rem; line-height: 1.35; display: block; }
 
-            .btn {
-                display: inline-block;
-                padding: 12px 17px;
-                border-radius: 12px;
-                text-decoration: none;
-                font-weight: 750
-            }
+        /* ---------- Секции ---------- */
+        .section { padding: 5rem 0; }
+        .section-alt {
+            background: var(--surface-2);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
 
-            .primary {
-                background: var(--blue);
-                color: white
-            }
-
-            .secondary {
-                background: white;
-                border: 1px solid var(--line)
-            }
-
-            .panel {
-                padding: 27px;
-                border: 1px solid var(--line);
-                border-radius: 26px;
-                background: linear-gradient(145deg, #fff, #edf3ff);
-                box-shadow: 0 14px 40px #1830560d
-            }
-
-            .panel h2 {
-                font-size: 27px;
-                line-height: 1.2;
-                margin: 10px 0 20px
-            }
-
-            .stats {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 12px
-            }
-
-            .stat {
-                background: white;
-                padding: 15px;
-                border: 1px solid var(--line);
-                border-radius: 15px
-            }
-
-            .stat strong {
-                display: block;
-                color: var(--blue);
-                font-size: 24px
-            }
-
-            .stat small {
-                color: var(--muted)
-            }
-
-            section.content {
-                padding: 60px 0
-            }
-
-            .heading {
-                display: flex;
-                justify-content: space-between;
-                align-items: end;
-                gap: 24px;
-                margin-bottom: 25px
-            }
-
-            h2 {
-                font-size: clamp(30px, 4vw, 43px);
-                line-height: 1.12;
-                letter-spacing: -.05em;
-                margin: 8px 0
-            }
-
-            .note {
-                max-width: 420px;
-                color: var(--muted)
-            }
-
+        /* Фильтры */
+        .filters {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--muted);
+            border-radius: 999px;
+            padding: .5rem 1rem;
+            font-weight: 600;
+            font-size: .9rem;
+            white-space: nowrap;
+            transition: all .25s ease;
+        }
+        .filter-btn:hover { color: var(--ink); border-color: rgba(var(--brand-rgb), .4); }
+        .filter-btn:focus-visible { outline: 3px solid rgba(var(--brand-rgb), .4); outline-offset: 2px; }
+        .filter-btn.active {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(var(--brand-rgb), .3);
+        }
+        .filter-btn .count {
+            display: inline-block;
+            min-width: 1.4em;
+            margin-left: .3rem;
+            padding: 0 .4em;
+            border-radius: 999px;
+            font-size: .75rem;
+            background: var(--surface-2);
+            color: var(--muted);
+        }
+        .filter-btn.active .count { background: rgba(255, 255, 255, .22); color: #fff; }
+        @media (max-width: 575.98px) {
+            /* на телефоне фильтры — горизонтальная лента, а не 3 строки кнопок */
             .filters {
-                display: flex;
-                gap: 8px;
-                flex-wrap: wrap;
-                margin-bottom: 20px
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                margin: 0 calc(var(--bs-gutter-x) * -.5);
+                padding: .25rem calc(var(--bs-gutter-x) * .5) .75rem;
+                scroll-snap-type: x proximity;
+                scrollbar-width: none;
             }
+            .filters::-webkit-scrollbar { display: none; }
+            .filter-btn { scroll-snap-align: start; }
+        }
 
-            .filter {
-                border: 1px solid var(--line);
-                background: white;
-                color: var(--muted);
-                border-radius: 30px;
-                padding: 8px 13px;
-                cursor: pointer
+        /* Карточки проектов */
+        .project-col { transition: opacity .35s ease, transform .35s ease; }
+        .project-col.is-hiding { opacity: 0; transform: scale(.96); }
+        .project-col.is-hidden { display: none; }
+        .project-card {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 1.25rem;
+            padding: 1.4rem;
+            transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease, border-color .35s ease;
+            overflow: hidden;
+        }
+        .project-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            height: 3px;
+            background: linear-gradient(90deg, var(--brand), var(--brand-2));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .4s ease;
+        }
+        .project-card .p-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: .9rem;
+            background: rgba(var(--brand-rgb), .1);
+            color: var(--brand);
+            font-weight: 800;
+            font-size: .9rem;
+            transition: background .35s ease, color .35s ease, transform .35s ease;
+        }
+        .project-card .p-type {
+            font-size: .68rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--muted);
+            text-align: right;
+        }
+        .project-card h3 { font-size: 1.15rem; line-height: 1.3; margin: 1.25rem 0 .5rem; }
+        .project-card p { font-size: .92rem; color: var(--muted); margin-bottom: 1.25rem; }
+        .project-card .p-link {
+            margin-top: auto;
+            padding-top: .9rem;
+            border-top: 1px solid var(--line);
+            color: var(--brand);
+            font-weight: 700;
+            font-size: .88rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        /* вся карточка кликабельна */
+        .project-card .p-link::after { content: ""; position: absolute; inset: 0; }
+        .project-card .p-link .bi { transition: transform .3s ease; }
+        .project-card:focus-within { border-color: rgba(var(--brand-rgb), .5); }
+        @media (hover: hover) {
+            .project-card:hover {
+                transform: translateY(-6px);
+                box-shadow: var(--shadow-hover);
+                border-color: rgba(var(--brand-rgb), .35);
             }
+            .project-card:hover::before { transform: scaleX(1); }
+            .project-card:hover .p-icon { background: var(--brand); color: #fff; transform: rotate(-6deg); }
+            .project-card:hover .p-link .bi { transform: translate(3px, -3px); }
+            .stat:hover { transform: translateY(-3px); border-color: rgba(var(--brand-rgb), .4); }
+        }
 
-            .filter.active {
-                background: var(--pale);
-                color: var(--blue);
-                border-color: #c5d6ff
-            }
+        /* Навыки и услуги */
+        .skill {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: .45rem .8rem;
+            border-radius: .7rem;
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--ink);
+            transition: transform .25s ease, border-color .25s ease, color .25s ease;
+        }
+        .skill .bi { color: var(--brand); }
+        .skill:hover { transform: translateY(-2px); border-color: rgba(var(--brand-rgb), .45); color: var(--brand); }
+        .service {
+            height: 100%;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: 1.4rem;
+            border-radius: 1.1rem;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+        .service .num {
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            color: var(--accent);
+        }
+        .service .s-icon {
+            font-size: 1.4rem;
+            color: var(--brand);
+        }
+        .service h3 { font-size: 1.1rem; margin: .8rem 0 .4rem; }
+        .service p { font-size: .9rem; color: var(--muted); margin: 0; }
+        @media (hover: hover) {
+            .service:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+        }
 
-            .cards {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 17px
-            }
+        /* Контакты */
+        .contact-box {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.75rem;
+            padding: 3rem;
+            color: #fff;
+            background: linear-gradient(135deg, #1d4fb8 0%, #2865d8 45%, #6b4ce6 100%);
+            box-shadow: 0 30px 60px rgba(40, 101, 216, .28);
+        }
+        [data-bs-theme="dark"] .contact-box {
+            background: linear-gradient(135deg, #1a2f63 0%, #23408f 45%, #4a37a8 100%);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, .45);
+        }
+        .contact-box::after {
+            content: "";
+            position: absolute;
+            width: 380px; height: 380px;
+            right: -110px; top: -150px;
+            border-radius: 50%;
+            border: 60px solid rgba(255, 255, 255, .07);
+            animation: spin 30s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .contact-box .kicker { color: rgba(255, 255, 255, .75); }
+        .contact-box p { color: rgba(255, 255, 255, .82); }
+        .btn-light-solid {
+            --bs-btn-color: #1d3d8f;
+            --bs-btn-bg: #fff;
+            --bs-btn-border-color: #fff;
+            --bs-btn-hover-color: #1d3d8f;
+            --bs-btn-hover-bg: #fff;
+            --bs-btn-hover-border-color: #fff;
+            --bs-btn-active-color: #1d3d8f;
+            --bs-btn-active-bg: #eef3ff;
+            --bs-btn-active-border-color: #eef3ff;
+            --bs-btn-focus-shadow-rgb: 255, 255, 255;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .15);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .btn-light-solid:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0, 0, 0, .2); }
+        @media (max-width: 575.98px) {
+            .contact-box { padding: 2rem 1.4rem; border-radius: 1.4rem; }
+        }
 
-            .card {
-                background: white;
-                border: 1px solid var(--line);
-                border-radius: 20px;
-                padding: 21px;
-                display: flex;
-                flex-direction: column;
-                min-height: 255px;
-                transition: .2s
-            }
+        footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+        footer a { color: var(--muted); text-decoration: none; }
+        footer a:hover { color: var(--brand); }
 
-            .card:hover {
-                transform: translateY(-4px);
-                box-shadow: 0 14px 35px #18305610
-            }
+        /* Кнопка «наверх» */
+        .to-top {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 1030;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: var(--shadow);
+            display: grid;
+            place-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: opacity .3s ease, transform .3s ease, visibility .3s;
+        }
+        .to-top.show { opacity: 1; visibility: visible; transform: none; }
+        .to-top:hover { color: var(--brand); border-color: rgba(var(--brand-rgb), .5); }
 
-            .card[hidden] {
-                display: none
-            }
+        /* Прогресс прокрутки */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            width: 100%;
+            z-index: 1040;
+            background: linear-gradient(90deg, var(--brand), var(--brand-2));
+            transform-origin: left;
+            transform: scaleX(0);
+        }
 
-            .top {
-                display: flex;
-                justify-content: space-between;
-                gap: 10px;
-                align-items: center;
-                margin-bottom: 22px
-            }
+        /* ---------- Анимации появления ---------- */
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1);
+            transition-delay: var(--d, 0s);
+        }
+        .js .reveal.reveal-left { transform: translateX(-30px); }
+        .js .reveal.reveal-right { transform: translateX(30px); }
+        .js .reveal.reveal-zoom { transform: scale(.94); }
+        .js .reveal.in-view { opacity: 1; transform: none; }
 
-            .icon {
-                background: var(--pale);
-                color: var(--blue);
-                padding: 10px;
-                border-radius: 13px;
-                font-weight: 850
-            }
+        .hero-anim > * {
+            animation: rise .9s cubic-bezier(.2, .7, .2, 1) both;
+        }
+        .hero-anim > *:nth-child(1) { animation-delay: .05s; }
+        .hero-anim > *:nth-child(2) { animation-delay: .15s; }
+        .hero-anim > *:nth-child(3) { animation-delay: .25s; }
+        .hero-anim > *:nth-child(4) { animation-delay: .35s; }
+        .hero-anim > *:nth-child(5) { animation-delay: .45s; }
+        @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
-            .type {
-                font-size: 10px;
-                letter-spacing: .08em;
-                text-transform: uppercase;
-                color: var(--muted);
-                text-align: right
-            }
+        /* плавная смена темы для основных поверхностей */
+        .theme-anim *, .theme-anim *::before, .theme-anim *::after {
+            transition: background-color .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease !important;
+        }
 
-            .card h3 {
-                font-size: 19px;
-                line-height: 1.25;
-                margin: 0 0 9px;
-                letter-spacing: -.03em
-            }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .js .reveal { opacity: 1; transform: none; }
+        }
 
-            .card p {
-                font-size: 14px;
-                color: var(--muted);
-                margin: 0 0 20px
-            }
+        /* ---------- Мобильная адаптация ---------- */
+        @media (max-width: 991.98px) {
+            .hero { padding: 3rem 0 4rem; }
+        }
+        @media (max-width: 575.98px) {
+            .section { padding: 3.5rem 0; }
+            .hero { padding: 2rem 0 3rem; }
+            .lead-text { font-size: 1rem; }
+            .glass-panel { padding: 1.3rem; border-radius: 1.3rem; }
+            .stat strong { font-size: 1.3rem; }
+            .hero-cta .btn { flex: 1 1 auto; }
+            .blob-1 { width: 280px; height: 280px; }
+            .blob-2, .blob-3 { width: 200px; height: 200px; }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100" tabindex="0">
+    <script>document.documentElement.classList.add('js');</script>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-brand" href="#main" style="z-index:2000">Перейти к содержимому</a>
 
-            .card a {
-                margin-top: auto;
-                padding-top: 13px;
-                border-top: 1px solid var(--line);
-                color: var(--blue);
-                font-weight: 800;
-                text-decoration: none;
-                font-size: 13px
-            }
+    <!-- ============ Навигация ============ -->
+    <nav class="navbar navbar-expand-md sticky-top site-nav" id="siteNav" aria-label="Основная навигация">
+        <div class="container">
+            <a class="brand" href="#top" aria-label="Олег Маковский — на главную">
+                <span class="brand-mark">ОМ</span>
+                <span>Олег Маковский</span>
+            </a>
 
-            .about {
-                display: grid;
-                grid-template-columns: .8fr 1.2fr;
-                gap: 38px
-            }
-
-            .dark {
-                background: var(--ink);
-                color: white;
-                border-radius: 24px;
-                padding: 26px
-            }
-
-            .dark p {
-                color: #c7d0df
-            }
-
-            .skills {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 8px;
-                margin-top: 18px
-            }
-
-            .skill {
-                background: white;
-                border: 1px solid var(--line);
-                padding: 7px 11px;
-                border-radius: 9px;
-                font-size: 13px;
-                font-weight: 700;
-                color: #465570
-            }
-
-            .services {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 12px
-            }
-
-            .service {
-                background: white;
-                border: 1px solid var(--line);
-                padding: 18px;
-                border-radius: 16px
-            }
-
-            .service b {
-                color: var(--orange);
-                font-size: 12px
-            }
-
-            .service h3 {
-                margin: 7px 0
-            }
-
-            .service p {
-                color: var(--muted);
-                font-size: 14px;
-                margin: 0
-            }
-
-            .contact {
-                padding: 15px 0 65px
-            }
-
-            .contactbox {
-                background: var(--pale);
-                border: 1px solid #d6e2ff;
-                border-radius: 25px;
-                padding: 32px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 25px
-            }
-
-            .contactbox p {
-                color: var(--muted)
-            }
-
-            footer {
-                border-top: 1px solid var(--line);
-                padding: 22px 0;
-                color: var(--muted);
-                font-size: 13px
-            }
-
-            @media(max-width:820px) {
-
-                .hero-grid,
-                .about {
-                    grid-template-columns: 1fr
-                }
-
-                .cards {
-                    grid-template-columns: repeat(2, 1fr)
-                }
-
-                .heading {
-                    display: block
-                }
-
-                .contactbox {
-                    align-items: flex-start;
-                    flex-direction: column
-                }
-            }
-
-            @media(max-width:560px) {
-                .hero {
-                    padding: 35px 0 45px
-                }
-
-                h1 {
-                    font-size: 43px
-                }
-
-                .lead {
-                    font-size: 16px
-                }
-
-                .cards,
-                .services {
-                    grid-template-columns: 1fr
-                }
-
-                .nav a {
-                    margin-left: 8px;
-                    font-size: 12px
-                }
-
-                .contactbox {
-                    padding: 23px
-                }
-
-                .content {
-                    padding: 45px 0 !important
-                }
-            }
-        </style>
-    </head>
-    <body>
-        <header>
-            <div class="wrap nav"><a class="brand" href="#top"><span class="mark">ОМ</span> Олег Маковский</a>
-                <nav><a href="#projects">Проекты</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
+            <div class="d-flex align-items-center gap-2 order-md-last ms-auto ms-md-3">
+                <button class="theme-toggle" type="button" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+                    <i class="bi bi-sun-fill" aria-hidden="true"></i>
+                    <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+                </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Открыть меню">
+                    <i class="bi bi-list fs-4" aria-hidden="true"></i>
+                </button>
             </div>
-        </header>
-        <main id="top">
-            <section class="hero">
-                <div class="wrap hero-grid">
-                    <div><span class="pill">● Открыт к интересным задачам</span>
-                        <div class="kicker">Веб-разработка · MODX · SEO</div>
-                        <h1>Создаю сайты.<br><span>Решаю задачи.</span></h1>
-                        <p class="lead">Олег Маковский — веб-разработчик с опытом более 10 лет. Разрабатываю и поддерживаю сайты для бизнеса: от верстки и CMS до нестандартного функционала, интеграций и технической оптимизации.</p>
-                        <div class="buttons"><a class="btn primary" href="#projects">Смотреть проекты ↘</a><a class="btn secondary" href="https://t.me/olegi808" target="_blank" rel="noopener">Telegram ↗</a></div>
-                    </div>
-                    <aside class="panel">
-                        <div class="kicker" style="margin:0">Коротко обо мне</div>
-                        <h2>От идеи и макета — до работающего сайта</h2>
-                        <div class="stats">
-                            <div class="stat"><strong>10+</strong><small>лет в веб-разработке</small></div>
-                            <div class="stat"><strong>30+</strong><small>сайтов для сети отелей</small></div>
-                            <div class="stat"><strong>Full-cycle</strong><small>разработка и поддержка</small></div>
-                            <div class="stat"><strong>SEO</strong><small>техническая оптимизация</small></div>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+                <ul class="navbar-nav" id="mainNav">
+                    <li class="nav-item"><a class="nav-link" href="#projects">Проекты</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Обо мне</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main">
+        <!-- ============ Hero ============ -->
+        <section class="hero" id="top">
+            <div class="hero-bg" aria-hidden="true">
+                <div class="grid-pattern"></div>
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+            </div>
+            <div class="container">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-7 hero-anim">
+                        <div><span class="status-pill"><span class="status-dot"></span>Открыт к интересным задачам</span></div>
+                        <div class="kicker mt-4">Веб-разработка · MODX · SEO</div>
+                        <h1 class="display-title mt-3 mb-4">Создаю сайты.<br><span class="text-gradient">Решаю задачи.</span></h1>
+                        <p class="lead-text mb-0" style="max-width: 640px">Олег Маковский — веб-разработчик с опытом более 10 лет. Разрабатываю и поддерживаю сайты для бизнеса: от верстки и CMS до нестандартного функционала, интеграций и технической оптимизации.</p>
+                        <div class="d-flex flex-wrap gap-2 gap-sm-3 mt-4 hero-cta">
+                            <a class="btn btn-brand" href="#projects">Смотреть проекты <i class="bi bi-arrow-down-right ms-1"></i></a>
+                            <a class="btn btn-ghost" href="https://t.me/olegi808" target="_blank" rel="noopener"><i class="bi bi-telegram me-1"></i> Telegram <i class="bi bi-arrow-up-right ms-1"></i></a>
                         </div>
-                    </aside>
+                    </div>
+                    <div class="col-lg-5">
+                        <aside class="glass-panel reveal reveal-zoom" style="--d:.3s">
+                            <div class="kicker">Коротко обо мне</div>
+                            <h2 class="h3 mt-2 mb-4">От идеи и макета — до работающего сайта</h2>
+                            <div class="row g-2 g-sm-3">
+                                <div class="col-6"><div class="stat"><strong><span data-count="10">10</span>+</strong><small>лет в веб-разработке</small></div></div>
+                                <div class="col-6"><div class="stat"><strong><span data-count="30">30</span>+</strong><small>сайтов для сети отелей</small></div></div>
+                                <div class="col-6"><div class="stat"><strong class="word">Full&#8209;cycle</strong><small>разработка и поддержка</small></div></div>
+                                <div class="col-6"><div class="stat"><strong class="word">SEO</strong><small>техническая оптимизация</small></div></div>
+                            </div>
+                        </aside>
+                    </div>
                 </div>
-            </section>
-            <section class="content" id="projects">
-                <div class="wrap">
-                    <div class="heading">
-                        <div>
-                            <div class="kicker" style="margin:0">Избранные работы</div>
-                            <h2>Проекты, над которыми работал</h2>
-                        </div>
-                        <p class="note">Разные отрасли и задачи: от гостиниц и ресторанов до каталогов, интернет-магазинов и корпоративных проектов.</p>
+            </div>
+        </section>
+
+        <!-- ============ Проекты ============ -->
+        <section class="section pt-4 pt-md-5" id="projects">
+            <div class="container">
+                <div class="row align-items-end g-3 mb-4">
+                    <div class="col-lg-7 reveal">
+                        <div class="kicker">Избранные работы</div>
+                        <h2 class="section-title mt-2 mb-0">Проекты, над которыми работал</h2>
                     </div>
-                    <div class="filters"><button class="filter active" data-filter="all">Все проекты</button><button class="filter" data-filter="hospitality">Отели и рестораны</button><button class="filter" data-filter="business">Бизнес и услуги</button><button class="filter" data-filter="commerce">Каталоги и магазины</button><button class="filter" data-filter="it">IT-проекты</button></div>
-                    <div class="cards">
-                        <article class="card" data-category="business">
-                            <div class="top"><span class="icon">OS</span><span class="type">Медицина · Услуги</span></div>
+                    <div class="col-lg-5 reveal" style="--d:.1s">
+                        <p class="text-muted-2 mb-0">Разные отрасли и задачи: от гостиниц и ресторанов до каталогов, интернет-магазинов и корпоративных проектов.</p>
+                    </div>
+                </div>
+
+                <div class="filters mb-4 reveal" role="group" aria-label="Фильтр проектов" style="--d:.15s">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Все проекты<span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="hospitality" aria-pressed="false">Отели и рестораны<span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="business" aria-pressed="false">Бизнес и услуги<span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="commerce" aria-pressed="false">Каталоги и магазины<span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="it" aria-pressed="false">IT-проекты<span class="count"></span></button>
+                </div>
+
+                <div class="row g-3 g-lg-4" id="projectGrid" aria-live="polite">
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="business">
+                        <article class="project-card reveal">
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">ОЩ</span><span class="p-type">Медицина · Услуги</span></div>
                             <h3>Стоматология Оксаны Щепкиной</h3>
-                            <p>Сайт клиники: направления лечения, специалисты, карточки услуг и формы записи на прием.</p><a href="https://xn----7sbabysjexfcsu0j.xn--p1ai/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                            <p>Сайт клиники: направления лечения, специалисты, карточки услуг и формы записи на прием.</p>
+                            <a class="p-link" href="https://xn----7sbabysjexfcsu0j.xn--p1ai/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
                         </article>
-                        <article class="card" data-category="commerce">
-                            <div class="top"><span class="icon">ЭР</span><span class="type">Автомобили · Каталог</span></div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="commerce">
+                        <article class="project-card reveal">
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">ЭР</span><span class="p-type">Автомобили · Каталог</span></div>
                             <h3>Электричка.Рус</h3>
-                            <p>Каталог электромобилей и гибридов с фильтрами, карточками автомобилей и формами заявок.</p><a href="https://xn--80ajjhbc1bp1czc.xn--p1acf/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                            <p>Каталог электромобилей и гибридов с фильтрами, карточками автомобилей и формами заявок.</p>
+                            <a class="p-link" href="https://xn--80ajjhbc1bp1czc.xn--p1acf/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
                         </article>
-                        <article class="card" data-category="hospitality">
-                            <div class="top"><span class="icon">GL</span><span class="type">Отель · Hospitality</span></div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="hospitality">
+                        <article class="project-card reveal">
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">GL</span><span class="p-type">Отель · Hospitality</span></div>
                             <h3>Grace Lazure</h3>
-                            <p>Сайт SPA-отеля на побережье: презентация отеля, инфраструктуры и размещения.</p><a href="https://grace-lazure.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                            <p>Сайт SPA-отеля на побережье: презентация отеля, инфраструктуры и размещения.</p>
+                            <a class="p-link" href="https://grace-lazure.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
                         </article>
-                        <article class="card" data-category="hospitality">
-                            <div class="top"><span class="icon">RT</span><span class="type">Ресторан · Бар</span></div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="hospitality">
+                        <article class="project-card reveal">
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">RT</span><span class="p-type">Ресторан · Бар</span></div>
                             <h3>Grace Roof Top</h3>
-                            <p>Сайт rooftop-бара с акцентом на атмосферу, вид на море и презентацию площадки.</p><a href="https://grace-rooftop.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                            <p>Сайт rooftop-бара с акцентом на атмосферу, вид на море и презентацию площадки.</p>
+                            <a class="p-link" href="https://grace-rooftop.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
                         </article>
-                        <article class="card" data-category="it">
-                            <div class="top"><span class="icon">AL</span><span class="type">IT · B2B</span></div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="it">
+                        <article class="project-card reveal">
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">AL</span><span class="p-type">IT · B2B</span></div>
                             <h3>Astra Linux — IT Albion</h3>
-                            <p>Коммерческая страница IT-направления, посвященная решениям на базе Astra Linux.</p><a href="https://astra.it-albion.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                            <p>Коммерческая страница IT-направления, посвященная решениям на базе Astra Linux.</p>
+                            <a class="p-link" href="https://astra.it-albion.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
                         </article>
-                        <article class="card" data-category="it">
-                            <div class="top"><span class="icon">MO</span><span class="type">IT · Сервис</span></div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="it">
+                        <article class="project-card reveal">
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">MO</span><span class="p-type">IT · Сервис</span></div>
                             <h3>My Office</h3>
-                            <p>Веб-проект IT Albion для презентации сервиса и его возможностей для клиентов.</p><a href="https://my-office.it-albion.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                            <p>Веб-проект IT Albion для презентации сервиса и его возможностей для клиентов.</p>
+                            <a class="p-link" href="https://my-office.it-albion.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
                         </article>
-                        <article class="card" data-category="hospitality">
-                            <div class="top"><span class="icon">SP</span><span class="type">Отель · Гагра</span></div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="hospitality">
+                        <article class="project-card reveal">
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">SP</span><span class="p-type">Отель · Гагра</span></div>
                             <h3>Sun Palace Gagra</h3>
-                            <p>Официальный сайт отеля: информация об объекте, размещении и отдыхе для гостей.</p><a href="https://sungagra.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                            <p>Официальный сайт отеля: информация об объекте, размещении и отдыхе для гостей.</p>
+                            <a class="p-link" href="https://sungagra.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
                         </article>
-                        <article class="card" data-category="commerce">
-                            <div class="top"><span class="icon">KB</span><span class="type">Интернет-магазин</span></div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="commerce">
+                        <article class="project-card reveal">
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">КБ</span><span class="p-type">Интернет-магазин</span></div>
                             <h3>Королевский бра-салон</h3>
-                            <p>Коммерческий сайт с каталогом товаров и пользовательскими сценариями выбора и заказа.</p><a href="https://zhannabust.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                            <p>Коммерческий сайт с каталогом товаров и пользовательскими сценариями выбора и заказа.</p>
+                            <a class="p-link" href="https://zhannabust.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
                         </article>
-                        <article class="card" data-category="business">
-                            <div class="top"><span class="icon">К</span><span class="type">Услуги · Прачечная</span></div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="business">
+                        <article class="project-card reveal">
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">К</span><span class="p-type">Услуги · Химчистка</span></div>
                             <h3>Химчистка «Карнелия»</h3>
-                            <p>Сайт компании по химчистке и уходу за одеждой с описанием услуг для клиентов.</p><a href="https://saratov-stirka.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                            <p>Сайт компании по химчистке и уходу за одеждой с описанием услуг для клиентов.</p>
+                            <a class="p-link" href="https://saratov-stirka.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
                         </article>
-                        <article class="card" data-category="business">
-                            <div class="top"><span class="icon">M</span><span class="type">Бренд · Коммерция</span></div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="business">
+                        <article class="project-card reveal">
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">M</span><span class="p-type">Бренд · Коммерция</span></div>
                             <h3>Morkwa</h3>
-                            <p>Коммерческий веб-проект. Посмотрите сайт, чтобы ознакомиться с актуальной подачей бренда.</p><a href="https://morkwa.com/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+                            <p>Коммерческий веб-проект бренда: подача продукта, визуальный стиль и сценарии для клиентов.</p>
+                            <a class="p-link" href="https://morkwa.com/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
                         </article>
                     </div>
                 </div>
-            </section>
-            <section class="content" id="about">
-                <div class="wrap about">
-                    <div>
-                        <div class="kicker" style="margin:0">Подход к работе</div>
-                        <h2>Не только верстка — весь сайт целиком</h2>
-                        <p class="note">Могу подключиться на разных этапах: собрать сайт по макету, доработать существующий проект, реализовать функциональность или заняться технической стороной и продвижением.</p>
-                        <div class="skills"><span class="skill">MODX</span><span class="skill">WordPress</span><span class="skill">OpenCart</span><span class="skill">PHP</span><span class="skill">JavaScript</span><span class="skill">HTML / CSS</span><span class="skill">MySQL</span><span class="skill">SEO</span><span class="skill">Figma</span><span class="skill">Яндекс Метрика</span></div>
+            </div>
+        </section>
+
+        <!-- ============ Обо мне ============ -->
+        <section class="section section-alt" id="about">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-5 reveal reveal-left">
+                        <div class="kicker">Подход к работе</div>
+                        <h2 class="section-title mt-2 mb-3">Не только верстка — весь сайт целиком</h2>
+                        <p class="text-muted-2">Могу подключиться на разных этапах: собрать сайт по макету, доработать существующий проект, реализовать функциональность или заняться технической стороной и продвижением.</p>
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            <span class="skill"><i class="bi bi-boxes"></i>MODX</span>
+                            <span class="skill"><i class="bi bi-wordpress"></i>WordPress</span>
+                            <span class="skill"><i class="bi bi-cart3"></i>OpenCart</span>
+                            <span class="skill"><i class="bi bi-filetype-php"></i>PHP</span>
+                            <span class="skill"><i class="bi bi-filetype-js"></i>JavaScript</span>
+                            <span class="skill"><i class="bi bi-filetype-html"></i>HTML / CSS</span>
+                            <span class="skill"><i class="bi bi-database"></i>MySQL</span>
+                            <span class="skill"><i class="bi bi-search"></i>SEO</span>
+                            <span class="skill"><i class="bi bi-vector-pen"></i>Figma</span>
+                            <span class="skill"><i class="bi bi-graph-up"></i>Яндекс Метрика</span>
+                        </div>
                     </div>
-                    <div class="services">
-                        <article class="service"><b>01 / DEVELOPMENT</b>
-                            <h3>Разработка сайтов</h3>
-                            <p>Сборка по макету, адаптивная верстка, шаблоны и нестандартный функционал на CMS.</p>
-                        </article>
-                        <article class="service"><b>02 / CUSTOM</b>
-                            <h3>Функциональность и интеграции</h3>
-                            <p>Формы, каталоги, мультиязычность, календари и логика под задачу.</p>
-                        </article>
-                        <article class="service"><b>03 / SUPPORT</b>
-                            <h3>Поддержка и оптимизация</h3>
-                            <p>Исправление ошибок, обновления, миграции, хостинг, безопасность и скорость.</p>
-                        </article>
-                        <article class="service"><b>04 / SEO</b>
-                            <h3>Техническое SEO</h3>
-                            <p>Семантика, индексация, техническая оптимизация, аналитика и структура сайта.</p>
-                        </article>
+                    <div class="col-lg-7">
+                        <div class="row g-3">
+                            <div class="col-sm-6 reveal" style="--d:.05s">
+                                <article class="service">
+                                    <div class="d-flex justify-content-between align-items-center"><i class="bi bi-code-slash s-icon"></i><span class="num">01 / DEVELOPMENT</span></div>
+                                    <h3>Разработка сайтов</h3>
+                                    <p>Сборка по макету, адаптивная верстка, шаблоны и нестандартный функционал на CMS.</p>
+                                </article>
+                            </div>
+                            <div class="col-sm-6 reveal" style="--d:.15s">
+                                <article class="service">
+                                    <div class="d-flex justify-content-between align-items-center"><i class="bi bi-puzzle s-icon"></i><span class="num">02 / CUSTOM</span></div>
+                                    <h3>Функциональность и интеграции</h3>
+                                    <p>Формы, каталоги, мультиязычность, календари и логика под задачу.</p>
+                                </article>
+                            </div>
+                            <div class="col-sm-6 reveal" style="--d:.25s">
+                                <article class="service">
+                                    <div class="d-flex justify-content-between align-items-center"><i class="bi bi-shield-check s-icon"></i><span class="num">03 / SUPPORT</span></div>
+                                    <h3>Поддержка и оптимизация</h3>
+                                    <p>Исправление ошибок, обновления, миграции, хостинг, безопасность и скорость.</p>
+                                </article>
+                            </div>
+                            <div class="col-sm-6 reveal" style="--d:.35s">
+                                <article class="service">
+                                    <div class="d-flex justify-content-between align-items-center"><i class="bi bi-bar-chart-line s-icon"></i><span class="num">04 / SEO</span></div>
+                                    <h3>Техническое SEO</h3>
+                                    <p>Семантика, индексация, техническая оптимизация, аналитика и структура сайта.</p>
+                                </article>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </section>
-            <section class="contact" id="contacts">
-                <div class="wrap contactbox">
-                    <div>
-                        <div class="kicker" style="margin:0">Есть задача?</div>
-                        <h2>Давайте обсудим ваш проект</h2>
-                        <p>Напишите мне — обсудим задачу, сроки и возможные решения.</p>
+            </div>
+        </section>
+
+        <!-- ============ Контакты ============ -->
+        <section class="section" id="contacts">
+            <div class="container">
+                <div class="contact-box reveal reveal-zoom">
+                    <div class="row align-items-center g-4 position-relative" style="z-index:1">
+                        <div class="col-lg-8">
+                            <div class="kicker">Есть задача?</div>
+                            <h2 class="section-title mt-2 mb-3">Давайте обсудим ваш проект</h2>
+                            <p class="mb-0">Напишите мне — обсудим задачу, сроки и возможные решения.</p>
+                        </div>
+                        <div class="col-lg-4 text-lg-end">
+                            <a class="btn btn-light-solid btn-lg w-100" href="https://t.me/olegi808" target="_blank" rel="noopener"><i class="bi bi-telegram me-2"></i>Написать в Telegram</a>
+                        </div>
                     </div>
-                    <div class="buttons"><a class="btn primary" href="https://t.me/olegi808" target="_blank" rel="noopener">Telegram ↗</a></div>
                 </div>
-            </section>
-        </main>
-        <footer>
-            <div class="wrap">© <span id="year"></span> Олег Маковский · Веб-разработка</div>
-        </footer>
-        <script>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-center">
+            <div>© <span id="year">2026</span> Олег Маковский · Веб-разработка</div>
+            <a href="https://t.me/olegi808" target="_blank" rel="noopener"><i class="bi bi-telegram me-1"></i>@olegi808</a>
+        </div>
+    </footer>
+
+    <button class="to-top" type="button" id="toTop" aria-label="Наверх"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            'use strict';
+            var root = document.documentElement;
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
             document.getElementById('year').textContent = new Date().getFullYear();
-            var buttons = document.querySelectorAll('.filter'),
-                cards = document.querySelectorAll('.card');
-            buttons.forEach(function(b) {
-                b.addEventListener('click', function() {
-                    var f = b.getAttribute('data-filter');
-                    buttons.forEach(function(x) {
-                        x.classList.toggle('active', x === b)
-                    });
-                    cards.forEach(function(c) {
-                        c.hidden = f !== 'all' && c.getAttribute('data-category') !== f
-                    })
-                })
+
+            /* ---------- Тема ---------- */
+            var themeMeta = document.querySelectorAll('meta[name="theme-color"]');
+            function applyTheme(theme, animate) {
+                if (animate && !reduceMotion) {
+                    root.classList.add('theme-anim');
+                    clearTimeout(applyTheme.t);
+                    applyTheme.t = setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
+                }
+                root.setAttribute('data-bs-theme', theme);
+                themeMeta.forEach(function (m) { m.setAttribute('content', theme === 'dark' ? '#0c1220' : '#f5f7fb'); });
+                var btn = document.getElementById('themeToggle');
+                var label = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
+                btn.setAttribute('aria-label', label);
+                btn.setAttribute('title', label);
+            }
+            applyTheme(root.getAttribute('data-bs-theme'), false);
+
+            document.getElementById('themeToggle').addEventListener('click', function () {
+                var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(next, true);
+                try { localStorage.setItem('theme', next); } catch (e) {}
             });
-        </script>
-    </body>
+            // если пользователь сам не выбирал тему — следуем системной
+            var mq = window.matchMedia('(prefers-color-scheme: dark)');
+            var onSystemChange = function (e) {
+                var stored = null;
+                try { stored = localStorage.getItem('theme'); } catch (err) {}
+                if (!stored) applyTheme(e.matches ? 'dark' : 'light', true);
+            };
+            if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+
+            /* ---------- Мобильное меню: закрывать после выбора пункта ---------- */
+            var navMenu = document.getElementById('navMenu');
+            navMenu.querySelectorAll('.nav-link').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    if (!navMenu.classList.contains('show')) return;
+                    // сначала закрываем меню, потом скроллим — иначе высота шапки
+                    // меняется во время прокрутки и заголовок уезжает под неё
+                    e.preventDefault();
+                    var hash = link.getAttribute('href');
+                    var target = document.querySelector(hash);
+                    navMenu.addEventListener('hidden.bs.collapse', function () {
+                        if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+                        history.replaceState(null, '', hash);
+                    }, { once: true });
+                    bootstrap.Collapse.getOrCreateInstance(navMenu).hide();
+                });
+            });
+
+            /* ---------- Прокрутка: шапка, прогресс, кнопка «наверх» ---------- */
+            var nav = document.getElementById('siteNav');
+            var toTop = document.getElementById('toTop');
+            var progress = document.querySelector('.scroll-progress');
+            var ticking = false;
+            function onScroll() {
+                var y = window.scrollY;
+                var max = document.documentElement.scrollHeight - window.innerHeight;
+                nav.classList.toggle('is-scrolled', y > 10);
+                toTop.classList.toggle('show', y > 600);
+                progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+                ticking = false;
+            }
+            window.addEventListener('scroll', function () {
+                if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+            }, { passive: true });
+            onScroll();
+            toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+
+            /* ---------- Появление при прокрутке ---------- */
+            var revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window && !reduceMotion) {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-view');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealEls.forEach(function (el) { io.observe(el); });
+            } else {
+                revealEls.forEach(function (el) { el.classList.add('in-view'); });
+            }
+
+            // каскадная задержка для карточек проектов в пределах строки
+            document.querySelectorAll('.project-card.reveal').forEach(function (card, i) {
+                card.style.setProperty('--d', (i % 3) * 0.08 + 's');
+            });
+
+            /* ---------- Счётчики ---------- */
+            function animateCount(el) {
+                var target = parseInt(el.getAttribute('data-count'), 10);
+                if (reduceMotion) { el.textContent = target; return; }
+                var start = null, dur = 1400;
+                function step(ts) {
+                    if (!start) start = ts;
+                    var p = Math.min((ts - start) / dur, 1);
+                    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+                    if (p < 1) requestAnimationFrame(step);
+                }
+                el.textContent = '0';
+                requestAnimationFrame(step);
+            }
+            var counters = document.querySelectorAll('[data-count]');
+            if ('IntersectionObserver' in window) {
+                var cio = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) {
+                        if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); }
+                    });
+                }, { threshold: 0.6 });
+                counters.forEach(function (c) { cio.observe(c); });
+            }
+
+            /* ---------- Фильтр проектов ---------- */
+            var filterBtns = document.querySelectorAll('.filter-btn');
+            var cols = Array.prototype.slice.call(document.querySelectorAll('.project-col'));
+
+            filterBtns.forEach(function (b) {
+                var f = b.getAttribute('data-filter');
+                b.querySelector('.count').textContent = f === 'all'
+                    ? cols.length
+                    : cols.filter(function (c) { return c.getAttribute('data-category') === f; }).length;
+            });
+
+            var filterTimer;
+            filterBtns.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    if (b.classList.contains('active')) return;
+                    var f = b.getAttribute('data-filter');
+                    filterBtns.forEach(function (x) {
+                        var on = x === b;
+                        x.classList.toggle('active', on);
+                        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+                    });
+                    if (window.innerWidth < 576) b.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+
+                    var match = function (c) { return f === 'all' || c.getAttribute('data-category') === f; };
+                    clearTimeout(filterTimer);
+
+                    if (reduceMotion) {
+                        cols.forEach(function (c) { c.classList.toggle('is-hidden', !match(c)); c.classList.remove('is-hiding'); });
+                        return;
+                    }
+                    // 1) плавно скрываем всё, что видно
+                    cols.forEach(function (c) { if (!c.classList.contains('is-hidden')) c.classList.add('is-hiding'); });
+                    // 2) меняем набор и плавно показываем
+                    filterTimer = setTimeout(function () {
+                        cols.forEach(function (c) {
+                            var show = match(c);
+                            c.classList.toggle('is-hidden', !show);
+                            c.classList.add('is-hiding');
+                            var card = c.querySelector('.reveal');
+                            if (card) card.classList.add('in-view');
+                        });
+                        requestAnimationFrame(function () {
+                            requestAnimationFrame(function () {
+                                cols.filter(match).forEach(function (c, i) {
+                                    c.style.transitionDelay = (i * 0.05) + 's';
+                                    c.classList.remove('is-hiding');
+                                });
+                                setTimeout(function () { cols.forEach(function (c) { c.style.transitionDelay = ''; }); }, 800);
+                            });
+                        });
+                    }, 280);
+                });
+            });
+        })();
+    </script>
+</body>
 </html>
