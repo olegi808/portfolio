@@ -11,23 +11,44 @@
     <meta property="og:title" content="Олег Маковский — веб-разработчик">
     <meta property="og:description" content="Создаю сайты. Решаю задачи. MODX, WordPress, OpenCart, PHP, SEO.">
     <meta property="og:url" content="https://olegi808.github.io/portfolio/">
+    <link rel="alternate" hreflang="ru" href="https://olegi808.github.io/portfolio/">
+    <link rel="alternate" hreflang="en" href="https://olegi808.github.io/portfolio/?lang=en">
+    <link rel="alternate" hreflang="ka" href="https://olegi808.github.io/portfolio/?lang=ka">
+    <link rel="alternate" hreflang="x-default" href="https://olegi808.github.io/portfolio/">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232865d8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='white'%3E%D0%9E%D0%9C%3C/text%3E%3C/svg%3E">
 
-    <!-- Тема ставится до отрисовки, чтобы не было «вспышки» светлой темы -->
+    <!-- Тема и язык определяются до отрисовки, чтобы не было «вспышки» -->
     <script>
         (function () {
-            var stored = null;
-            try { stored = localStorage.getItem('theme'); } catch (e) {}
-            var theme = stored === 'light' || stored === 'dark'
-                ? stored
-                : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-bs-theme', theme);
+            var d = document.documentElement;
+            function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+            var theme = get('theme');
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            d.setAttribute('data-bs-theme', theme);
+
+            var langs = ['ru', 'en', 'ka'];
+            var m = /[?&]lang=([a-z]{2})/.exec(location.search);
+            var lang = m && langs.indexOf(m[1]) > -1 ? m[1] : get('lang');
+            if (langs.indexOf(lang) < 0) {
+                var nav = (navigator.languages && navigator.languages[0] || navigator.language || 'ru').toLowerCase().slice(0, 2);
+                lang = nav === 'ka' ? 'ka' : (['ru', 'uk', 'be', 'kk'].indexOf(nav) > -1 ? 'ru' : 'en');
+            }
+            window.__lang = lang;
+            if (lang !== 'ru') {
+                d.setAttribute('lang', lang);
+                d.classList.add('i18n-pending');
+                // страховка: если скрипт перевода не отработал, всё равно показать страницу
+                setTimeout(function () { d.classList.remove('i18n-pending'); }, 2000);
+            }
         })();
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
 
@@ -59,7 +80,7 @@
             --bs-link-color: var(--brand);
             --bs-link-color-rgb: var(--brand-rgb);
             --bs-link-hover-color: #1d4fb0;
-            --bs-body-font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --bs-body-font-family: "Manrope", "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         }
 
         [data-bs-theme="dark"] {
@@ -96,6 +117,63 @@
         }
         ::selection { background: rgba(var(--brand-rgb), .25); }
         section[id] { scroll-margin-top: 80px; }
+
+        /* ---------- Языки ---------- */
+        .i18n-pending body { opacity: 0; }
+        main, footer { transition: opacity .2s ease; }
+        .lang-fading main, .lang-fading footer { opacity: 0; }
+        /* грузинский: шрифт Noto Sans Georgian, без капса и с мягким трекингом */
+        :lang(ka) body { font-family: "Noto Sans Georgian", "Manrope", system-ui, sans-serif; }
+        :lang(ka) h1, :lang(ka) h2, :lang(ka) h3 { letter-spacing: -.01em; }
+        :lang(ka) .display-title { font-size: clamp(2.2rem, 5.6vw, 4rem); line-height: 1.12; }
+        :lang(ka) .section-title { font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.2; }
+        :lang(ka) .kicker,
+        :lang(ka) .project-card .p-type { text-transform: none; letter-spacing: .02em; }
+        h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
+
+        .lang-btn {
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: 0 .7rem;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: .85rem;
+            transition: border-color .25s ease, transform .25s ease;
+        }
+        .lang-btn:hover { border-color: rgba(var(--brand-rgb), .5); transform: translateY(-1px); }
+        .lang-btn:focus-visible { outline: 3px solid rgba(var(--brand-rgb), .45); outline-offset: 2px; }
+        .lang-btn.dropdown-toggle::after { margin-left: .1rem; vertical-align: .15em; }
+        .lang-menu {
+            --bs-dropdown-bg: var(--surface);
+            --bs-dropdown-border-color: var(--line);
+            --bs-dropdown-link-color: var(--ink);
+            --bs-dropdown-link-hover-bg: var(--surface-2);
+            --bs-dropdown-link-hover-color: var(--ink);
+            --bs-dropdown-link-active-bg: rgba(var(--brand-rgb), .12);
+            --bs-dropdown-link-active-color: var(--brand);
+            --bs-dropdown-min-width: 11rem;
+            border-radius: 1rem;
+            padding: .4rem;
+            box-shadow: var(--shadow);
+        }
+        .lang-menu .dropdown-item {
+            border-radius: .65rem;
+            padding: .55rem .75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-weight: 600;
+        }
+        .lang-menu .dropdown-item .code { font-size: .75rem; color: var(--muted); font-weight: 700; }
+        .lang-menu .dropdown-item.active .code { color: var(--brand); }
+        .lang-menu.show { animation: dropIn .2s ease; }
+        @keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } }
 
         /* ---------- Типографика ---------- */
         h1, h2, h3, .h-display { letter-spacing: -.035em; font-weight: 800; }
@@ -144,11 +222,13 @@
             color: var(--ink);
             text-decoration: none;
             white-space: nowrap;
+            min-width: 0;
         }
         .brand:hover { color: var(--ink); }
         .brand-mark {
             display: grid;
             place-items: center;
+            flex-shrink: 0;
             width: 40px;
             height: 40px;
             border-radius: 12px;
@@ -158,6 +238,7 @@
             box-shadow: 0 8px 20px rgba(var(--brand-rgb), .35);
             transition: transform .3s ease;
         }
+        .brand-name { overflow: hidden; text-overflow: ellipsis; }
         .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.05); }
         .site-nav .nav-link {
             color: var(--muted);
@@ -166,6 +247,7 @@
             position: relative;
             padding-left: .9rem !important;
             padding-right: .9rem !important;
+            white-space: nowrap;
         }
         .site-nav .nav-link:hover,
         .site-nav .nav-link.active { color: var(--ink); }
@@ -184,6 +266,10 @@
             .site-nav .nav-link:hover::after,
             .site-nav .nav-link.active::after { transform: scaleX(1); }
         }
+        @media (min-width: 768px) and (max-width: 991.98px) {
+            .site-nav .nav-link { padding-left: .55rem !important; padding-right: .55rem !important; font-size: .9rem; }
+            .site-nav .nav-link::after { left: .55rem; right: .55rem; }
+        }
         .navbar-toggler { border: 1px solid var(--line); padding: .4rem .6rem; }
         .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(var(--brand-rgb), .25); }
         @media (max-width: 767.98px) {
@@ -198,6 +284,10 @@
             .site-nav .nav-link { padding: .7rem 1rem !important; border-radius: .7rem; }
             .site-nav .nav-link.active { background: var(--surface-2); color: var(--brand); }
         }
+        @media (max-width: 379.98px) {
+            .brand-name { font-size: .92rem; }
+            .lang-btn { padding: 0 .5rem; }
+        }
 
         /* Переключатель темы */
         .theme-toggle {
@@ -211,6 +301,7 @@
             color: var(--ink);
             position: relative;
             overflow: hidden;
+            flex-shrink: 0;
             transition: border-color .25s ease, transform .25s ease;
         }
         .theme-toggle:hover { border-color: rgba(var(--brand-rgb), .5); transform: translateY(-1px); }
@@ -311,6 +402,7 @@
         }
         .status-dot {
             width: 8px; height: 8px;
+            flex-shrink: 0;
             border-radius: 50%;
             background: #22c55e;
             position: relative;
@@ -451,6 +543,7 @@
         .project-card .p-icon {
             width: 46px;
             height: 46px;
+            flex-shrink: 0;
             display: grid;
             place-items: center;
             border-radius: .9rem;
@@ -674,31 +767,41 @@
 <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100" tabindex="0">
     <script>document.documentElement.classList.add('js');</script>
     <div class="scroll-progress" aria-hidden="true"></div>
-    <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-brand" href="#main" style="z-index:2000">Перейти к содержимому</a>
+    <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-brand" href="#main" style="z-index:2000" data-i18n="skip">Перейти к содержимому</a>
 
     <!-- ============ Навигация ============ -->
-    <nav class="navbar navbar-expand-md sticky-top site-nav" id="siteNav" aria-label="Основная навигация">
-        <div class="container">
-            <a class="brand" href="#top" aria-label="Олег Маковский — на главную">
-                <span class="brand-mark">ОМ</span>
-                <span>Олег Маковский</span>
+    <nav class="navbar navbar-expand-md sticky-top site-nav" id="siteNav" data-i18n-attr="aria-label:navLabel" aria-label="Основная навигация">
+        <div class="container flex-nowrap flex-md-wrap">
+            <a class="brand" href="#top" data-i18n-attr="aria-label:homeLabel" aria-label="Олег Маковский — на главную">
+                <span class="brand-mark" data-i18n="initials">ОМ</span>
+                <span class="brand-name" data-i18n="name">Олег Маковский</span>
             </a>
 
-            <div class="d-flex align-items-center gap-2 order-md-last ms-auto ms-md-3">
+            <div class="d-flex align-items-center gap-2 order-md-last ms-auto ms-md-3 flex-shrink-0">
+                <div class="dropdown">
+                    <button class="lang-btn dropdown-toggle" type="button" id="langBtn" data-bs-toggle="dropdown" aria-expanded="false" data-i18n-attr="aria-label:langLabel,title:langLabel" aria-label="Язык сайта" title="Язык сайта">
+                        <i class="bi bi-translate" aria-hidden="true"></i><span id="langCode">RU</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end lang-menu" aria-labelledby="langBtn">
+                        <li><a class="dropdown-item" href="?lang=ru" data-lang="ru" lang="ru" hreflang="ru">Русский <span class="code">RU</span></a></li>
+                        <li><a class="dropdown-item" href="?lang=en" data-lang="en" lang="en" hreflang="en">English <span class="code">EN</span></a></li>
+                        <li><a class="dropdown-item" href="?lang=ka" data-lang="ka" lang="ka" hreflang="ka">ქართული <span class="code">KA</span></a></li>
+                    </ul>
+                </div>
                 <button class="theme-toggle" type="button" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
                     <i class="bi bi-sun-fill" aria-hidden="true"></i>
                     <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
                 </button>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Открыть меню">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" data-i18n-attr="aria-label:menuLabel" aria-label="Открыть меню">
                     <i class="bi bi-list fs-4" aria-hidden="true"></i>
                 </button>
             </div>
 
             <div class="collapse navbar-collapse justify-content-end" id="navMenu">
                 <ul class="navbar-nav" id="mainNav">
-                    <li class="nav-item"><a class="nav-link" href="#projects">Проекты</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">Обо мне</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects" data-i18n="nav.projects">Проекты</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" data-i18n="nav.about">Обо мне</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacts" data-i18n="nav.contacts">Контакты</a></li>
                 </ul>
             </div>
         </div>
@@ -716,24 +819,24 @@
             <div class="container">
                 <div class="row g-5 align-items-center">
                     <div class="col-lg-7 hero-anim">
-                        <div><span class="status-pill"><span class="status-dot"></span>Открыт к интересным задачам</span></div>
-                        <div class="kicker mt-4">Веб-разработка · MODX · SEO</div>
-                        <h1 class="display-title mt-3 mb-4">Создаю сайты.<br><span class="text-gradient">Решаю задачи.</span></h1>
-                        <p class="lead-text mb-0" style="max-width: 640px">Олег Маковский — веб-разработчик с опытом более 10 лет. Разрабатываю и поддерживаю сайты для бизнеса: от верстки и CMS до нестандартного функционала, интеграций и технической оптимизации.</p>
+                        <div><span class="status-pill"><span class="status-dot"></span><span data-i18n="hero.status">Открыт к интересным задачам</span></span></div>
+                        <div class="kicker mt-4" data-i18n="hero.kicker">Веб-разработка · MODX · SEO</div>
+                        <h1 class="display-title mt-3 mb-4"><span data-i18n="hero.t1">Создаю сайты.</span><br><span class="text-gradient" data-i18n="hero.t2">Решаю задачи.</span></h1>
+                        <p class="lead-text mb-0" style="max-width: 640px" data-i18n="hero.lead">Олег Маковский — веб-разработчик с опытом более 10 лет. Разрабатываю и поддерживаю сайты для бизнеса: от верстки и CMS до нестандартного функционала, интеграций и технической оптимизации.</p>
                         <div class="d-flex flex-wrap gap-2 gap-sm-3 mt-4 hero-cta">
-                            <a class="btn btn-brand" href="#projects">Смотреть проекты <i class="bi bi-arrow-down-right ms-1"></i></a>
+                            <a class="btn btn-brand" href="#projects"><span data-i18n="hero.cta">Смотреть проекты</span> <i class="bi bi-arrow-down-right ms-1"></i></a>
                             <a class="btn btn-ghost" href="https://t.me/olegi808" target="_blank" rel="noopener"><i class="bi bi-telegram me-1"></i> Telegram <i class="bi bi-arrow-up-right ms-1"></i></a>
                         </div>
                     </div>
                     <div class="col-lg-5">
                         <aside class="glass-panel reveal reveal-zoom" style="--d:.3s">
-                            <div class="kicker">Коротко обо мне</div>
-                            <h2 class="h3 mt-2 mb-4">От идеи и макета — до работающего сайта</h2>
+                            <div class="kicker" data-i18n="panel.kicker">Коротко обо мне</div>
+                            <h2 class="h3 mt-2 mb-4" data-i18n="panel.title">От идеи и макета — до работающего сайта</h2>
                             <div class="row g-2 g-sm-3">
-                                <div class="col-6"><div class="stat"><strong><span data-count="10">10</span>+</strong><small>лет в веб-разработке</small></div></div>
-                                <div class="col-6"><div class="stat"><strong><span data-count="30">30</span>+</strong><small>сайтов для сети отелей</small></div></div>
-                                <div class="col-6"><div class="stat"><strong class="word">Full&#8209;cycle</strong><small>разработка и поддержка</small></div></div>
-                                <div class="col-6"><div class="stat"><strong class="word">SEO</strong><small>техническая оптимизация</small></div></div>
+                                <div class="col-6"><div class="stat"><strong><span data-count="10">10</span>+</strong><small data-i18n="stat.1">лет в веб-разработке</small></div></div>
+                                <div class="col-6"><div class="stat"><strong><span data-count="30">30</span>+</strong><small data-i18n="stat.2">сайтов для сети отелей</small></div></div>
+                                <div class="col-6"><div class="stat"><strong class="word">Full&#8209;cycle</strong><small data-i18n="stat.3">разработка и поддержка</small></div></div>
+                                <div class="col-6"><div class="stat"><strong class="word">SEO</strong><small data-i18n="stat.4">техническая оптимизация</small></div></div>
                             </div>
                         </aside>
                     </div>
@@ -746,101 +849,101 @@
             <div class="container">
                 <div class="row align-items-end g-3 mb-4">
                     <div class="col-lg-7 reveal">
-                        <div class="kicker">Избранные работы</div>
-                        <h2 class="section-title mt-2 mb-0">Проекты, над которыми работал</h2>
+                        <div class="kicker" data-i18n="projects.kicker">Избранные работы</div>
+                        <h2 class="section-title mt-2 mb-0" data-i18n="projects.title">Проекты, над которыми работал</h2>
                     </div>
                     <div class="col-lg-5 reveal" style="--d:.1s">
-                        <p class="text-muted-2 mb-0">Разные отрасли и задачи: от гостиниц и ресторанов до каталогов, интернет-магазинов и корпоративных проектов.</p>
+                        <p class="text-muted-2 mb-0" data-i18n="projects.note">Разные отрасли и задачи: от гостиниц и ресторанов до каталогов, интернет-магазинов и корпоративных проектов.</p>
                     </div>
                 </div>
 
-                <div class="filters mb-4 reveal" role="group" aria-label="Фильтр проектов" style="--d:.15s">
-                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Все проекты<span class="count"></span></button>
-                    <button type="button" class="filter-btn" data-filter="hospitality" aria-pressed="false">Отели и рестораны<span class="count"></span></button>
-                    <button type="button" class="filter-btn" data-filter="business" aria-pressed="false">Бизнес и услуги<span class="count"></span></button>
-                    <button type="button" class="filter-btn" data-filter="commerce" aria-pressed="false">Каталоги и магазины<span class="count"></span></button>
-                    <button type="button" class="filter-btn" data-filter="it" aria-pressed="false">IT-проекты<span class="count"></span></button>
+                <div class="filters mb-4 reveal" role="group" data-i18n-attr="aria-label:filterLabel" aria-label="Фильтр проектов" style="--d:.15s">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"><span data-i18n="f.all">Все проекты</span><span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="hospitality" aria-pressed="false"><span data-i18n="f.hospitality">Отели и рестораны</span><span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="business" aria-pressed="false"><span data-i18n="f.business">Бизнес и услуги</span><span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="commerce" aria-pressed="false"><span data-i18n="f.commerce">Каталоги и магазины</span><span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="it" aria-pressed="false"><span data-i18n="f.it">IT-проекты</span><span class="count"></span></button>
                 </div>
 
                 <div class="row g-3 g-lg-4" id="projectGrid" aria-live="polite">
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="business">
                         <article class="project-card reveal">
-                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">ОЩ</span><span class="p-type">Медицина · Услуги</span></div>
-                            <h3>Стоматология Оксаны Щепкиной</h3>
-                            <p>Сайт клиники: направления лечения, специалисты, карточки услуг и формы записи на прием.</p>
-                            <a class="p-link" href="https://xn----7sbabysjexfcsu0j.xn--p1ai/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon" data-i18n="p1.icon">ОЩ</span><span class="p-type" data-i18n="p1.type">Медицина · Услуги</span></div>
+                            <h3 data-i18n="p1.title">Стоматология Оксаны Щепкиной</h3>
+                            <p data-i18n="p1.desc">Сайт клиники: направления лечения, специалисты, карточки услуг и формы записи на прием.</p>
+                            <a class="p-link" href="https://xn----7sbabysjexfcsu0j.xn--p1ai/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
                         </article>
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="commerce">
                         <article class="project-card reveal">
-                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">ЭР</span><span class="p-type">Автомобили · Каталог</span></div>
-                            <h3>Электричка.Рус</h3>
-                            <p>Каталог электромобилей и гибридов с фильтрами, карточками автомобилей и формами заявок.</p>
-                            <a class="p-link" href="https://xn--80ajjhbc1bp1czc.xn--p1acf/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon" data-i18n="p2.icon">ЭР</span><span class="p-type" data-i18n="p2.type">Автомобили · Каталог</span></div>
+                            <h3 data-i18n="p2.title">Электричка.Рус</h3>
+                            <p data-i18n="p2.desc">Каталог электромобилей и гибридов с фильтрами, карточками автомобилей и формами заявок.</p>
+                            <a class="p-link" href="https://xn--80ajjhbc1bp1czc.xn--p1acf/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
                         </article>
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="hospitality">
                         <article class="project-card reveal">
-                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">GL</span><span class="p-type">Отель · Hospitality</span></div>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">GL</span><span class="p-type" data-i18n="p3.type">Отель · Hospitality</span></div>
                             <h3>Grace Lazure</h3>
-                            <p>Сайт SPA-отеля на побережье: презентация отеля, инфраструктуры и размещения.</p>
-                            <a class="p-link" href="https://grace-lazure.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
+                            <p data-i18n="p3.desc">Сайт SPA-отеля на побережье: презентация отеля, инфраструктуры и размещения.</p>
+                            <a class="p-link" href="https://grace-lazure.ru/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
                         </article>
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="hospitality">
                         <article class="project-card reveal">
-                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">RT</span><span class="p-type">Ресторан · Бар</span></div>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">RT</span><span class="p-type" data-i18n="p4.type">Ресторан · Бар</span></div>
                             <h3>Grace Roof Top</h3>
-                            <p>Сайт rooftop-бара с акцентом на атмосферу, вид на море и презентацию площадки.</p>
-                            <a class="p-link" href="https://grace-rooftop.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
+                            <p data-i18n="p4.desc">Сайт rooftop-бара с акцентом на атмосферу, вид на море и презентацию площадки.</p>
+                            <a class="p-link" href="https://grace-rooftop.ru/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
                         </article>
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="it">
                         <article class="project-card reveal">
                             <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">AL</span><span class="p-type">IT · B2B</span></div>
                             <h3>Astra Linux — IT Albion</h3>
-                            <p>Коммерческая страница IT-направления, посвященная решениям на базе Astra Linux.</p>
-                            <a class="p-link" href="https://astra.it-albion.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
+                            <p data-i18n="p5.desc">Коммерческая страница IT-направления, посвященная решениям на базе Astra Linux.</p>
+                            <a class="p-link" href="https://astra.it-albion.ru/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
                         </article>
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="it">
                         <article class="project-card reveal">
-                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">MO</span><span class="p-type">IT · Сервис</span></div>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">MO</span><span class="p-type" data-i18n="p6.type">IT · Сервис</span></div>
                             <h3>My Office</h3>
-                            <p>Веб-проект IT Albion для презентации сервиса и его возможностей для клиентов.</p>
-                            <a class="p-link" href="https://my-office.it-albion.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
+                            <p data-i18n="p6.desc">Веб-проект IT Albion для презентации сервиса и его возможностей для клиентов.</p>
+                            <a class="p-link" href="https://my-office.it-albion.ru/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
                         </article>
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="hospitality">
                         <article class="project-card reveal">
-                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">SP</span><span class="p-type">Отель · Гагра</span></div>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">SP</span><span class="p-type" data-i18n="p7.type">Отель · Гагра</span></div>
                             <h3>Sun Palace Gagra</h3>
-                            <p>Официальный сайт отеля: информация об объекте, размещении и отдыхе для гостей.</p>
-                            <a class="p-link" href="https://sungagra.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
+                            <p data-i18n="p7.desc">Официальный сайт отеля: информация об объекте, размещении и отдыхе для гостей.</p>
+                            <a class="p-link" href="https://sungagra.ru/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
                         </article>
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="commerce">
                         <article class="project-card reveal">
-                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">КБ</span><span class="p-type">Интернет-магазин</span></div>
-                            <h3>Королевский бра-салон</h3>
-                            <p>Коммерческий сайт с каталогом товаров и пользовательскими сценариями выбора и заказа.</p>
-                            <a class="p-link" href="https://zhannabust.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon" data-i18n="p8.icon">КБ</span><span class="p-type" data-i18n="p8.type">Интернет-магазин</span></div>
+                            <h3 data-i18n="p8.title">Королевский бра-салон</h3>
+                            <p data-i18n="p8.desc">Коммерческий сайт с каталогом товаров и пользовательскими сценариями выбора и заказа.</p>
+                            <a class="p-link" href="https://zhannabust.ru/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
                         </article>
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="business">
                         <article class="project-card reveal">
-                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">К</span><span class="p-type">Услуги · Химчистка</span></div>
-                            <h3>Химчистка «Карнелия»</h3>
-                            <p>Сайт компании по химчистке и уходу за одеждой с описанием услуг для клиентов.</p>
-                            <a class="p-link" href="https://saratov-stirka.ru/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon" data-i18n="p9.icon">К</span><span class="p-type" data-i18n="p9.type">Услуги · Химчистка</span></div>
+                            <h3 data-i18n="p9.title">Химчистка «Карнелия»</h3>
+                            <p data-i18n="p9.desc">Сайт компании по химчистке и уходу за одеждой с описанием услуг для клиентов.</p>
+                            <a class="p-link" href="https://saratov-stirka.ru/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
                         </article>
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="business">
                         <article class="project-card reveal">
-                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">M</span><span class="p-type">Бренд · Коммерция</span></div>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">M</span><span class="p-type" data-i18n="p10.type">Бренд · Коммерция</span></div>
                             <h3>Morkwa</h3>
-                            <p>Коммерческий веб-проект бренда: подача продукта, визуальный стиль и сценарии для клиентов.</p>
-                            <a class="p-link" href="https://morkwa.com/" target="_blank" rel="noopener">Открыть сайт <i class="bi bi-arrow-up-right"></i></a>
+                            <p data-i18n="p10.desc">Коммерческий веб-проект бренда: подача продукта, визуальный стиль и сценарии для клиентов.</p>
+                            <a class="p-link" href="https://morkwa.com/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
                         </article>
                     </div>
                 </div>
@@ -852,9 +955,9 @@
             <div class="container">
                 <div class="row g-5">
                     <div class="col-lg-5 reveal reveal-left">
-                        <div class="kicker">Подход к работе</div>
-                        <h2 class="section-title mt-2 mb-3">Не только верстка — весь сайт целиком</h2>
-                        <p class="text-muted-2">Могу подключиться на разных этапах: собрать сайт по макету, доработать существующий проект, реализовать функциональность или заняться технической стороной и продвижением.</p>
+                        <div class="kicker" data-i18n="about.kicker">Подход к работе</div>
+                        <h2 class="section-title mt-2 mb-3" data-i18n="about.title">Не только верстка — весь сайт целиком</h2>
+                        <p class="text-muted-2" data-i18n="about.text">Могу подключиться на разных этапах: собрать сайт по макету, доработать существующий проект, реализовать функциональность или заняться технической стороной и продвижением.</p>
                         <div class="d-flex flex-wrap gap-2 mt-4">
                             <span class="skill"><i class="bi bi-boxes"></i>MODX</span>
                             <span class="skill"><i class="bi bi-wordpress"></i>WordPress</span>
@@ -865,7 +968,7 @@
                             <span class="skill"><i class="bi bi-database"></i>MySQL</span>
                             <span class="skill"><i class="bi bi-search"></i>SEO</span>
                             <span class="skill"><i class="bi bi-vector-pen"></i>Figma</span>
-                            <span class="skill"><i class="bi bi-graph-up"></i>Яндекс Метрика</span>
+                            <span class="skill"><i class="bi bi-graph-up"></i><span data-i18n="skill.metrica">Яндекс Метрика</span></span>
                         </div>
                     </div>
                     <div class="col-lg-7">
@@ -873,29 +976,29 @@
                             <div class="col-sm-6 reveal" style="--d:.05s">
                                 <article class="service">
                                     <div class="d-flex justify-content-between align-items-center"><i class="bi bi-code-slash s-icon"></i><span class="num">01 / DEVELOPMENT</span></div>
-                                    <h3>Разработка сайтов</h3>
-                                    <p>Сборка по макету, адаптивная верстка, шаблоны и нестандартный функционал на CMS.</p>
+                                    <h3 data-i18n="s1.title">Разработка сайтов</h3>
+                                    <p data-i18n="s1.text">Сборка по макету, адаптивная верстка, шаблоны и нестандартный функционал на CMS.</p>
                                 </article>
                             </div>
                             <div class="col-sm-6 reveal" style="--d:.15s">
                                 <article class="service">
                                     <div class="d-flex justify-content-between align-items-center"><i class="bi bi-puzzle s-icon"></i><span class="num">02 / CUSTOM</span></div>
-                                    <h3>Функциональность и интеграции</h3>
-                                    <p>Формы, каталоги, мультиязычность, календари и логика под задачу.</p>
+                                    <h3 data-i18n="s2.title">Функциональность и интеграции</h3>
+                                    <p data-i18n="s2.text">Формы, каталоги, мультиязычность, календари и логика под задачу.</p>
                                 </article>
                             </div>
                             <div class="col-sm-6 reveal" style="--d:.25s">
                                 <article class="service">
                                     <div class="d-flex justify-content-between align-items-center"><i class="bi bi-shield-check s-icon"></i><span class="num">03 / SUPPORT</span></div>
-                                    <h3>Поддержка и оптимизация</h3>
-                                    <p>Исправление ошибок, обновления, миграции, хостинг, безопасность и скорость.</p>
+                                    <h3 data-i18n="s3.title">Поддержка и оптимизация</h3>
+                                    <p data-i18n="s3.text">Исправление ошибок, обновления, миграции, хостинг, безопасность и скорость.</p>
                                 </article>
                             </div>
                             <div class="col-sm-6 reveal" style="--d:.35s">
                                 <article class="service">
                                     <div class="d-flex justify-content-between align-items-center"><i class="bi bi-bar-chart-line s-icon"></i><span class="num">04 / SEO</span></div>
-                                    <h3>Техническое SEO</h3>
-                                    <p>Семантика, индексация, техническая оптимизация, аналитика и структура сайта.</p>
+                                    <h3 data-i18n="s4.title">Техническое SEO</h3>
+                                    <p data-i18n="s4.text">Семантика, индексация, техническая оптимизация, аналитика и структура сайта.</p>
                                 </article>
                             </div>
                         </div>
@@ -910,12 +1013,12 @@
                 <div class="contact-box reveal reveal-zoom">
                     <div class="row align-items-center g-4 position-relative" style="z-index:1">
                         <div class="col-lg-8">
-                            <div class="kicker">Есть задача?</div>
-                            <h2 class="section-title mt-2 mb-3">Давайте обсудим ваш проект</h2>
-                            <p class="mb-0">Напишите мне — обсудим задачу, сроки и возможные решения.</p>
+                            <div class="kicker" data-i18n="contact.kicker">Есть задача?</div>
+                            <h2 class="section-title mt-2 mb-3" data-i18n="contact.title">Давайте обсудим ваш проект</h2>
+                            <p class="mb-0" data-i18n="contact.text">Напишите мне — обсудим задачу, сроки и возможные решения.</p>
                         </div>
                         <div class="col-lg-4 text-lg-end">
-                            <a class="btn btn-light-solid btn-lg w-100" href="https://t.me/olegi808" target="_blank" rel="noopener"><i class="bi bi-telegram me-2"></i>Написать в Telegram</a>
+                            <a class="btn btn-light-solid btn-lg w-100" href="https://t.me/olegi808" target="_blank" rel="noopener"><i class="bi bi-telegram me-2"></i><span data-i18n="contact.btn">Написать в Telegram</span></a>
                         </div>
                     </div>
                 </div>
@@ -925,24 +1028,283 @@
 
     <footer class="py-4">
         <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-center">
-            <div>© <span id="year">2026</span> Олег Маковский · Веб-разработка</div>
+            <div>© <span id="year">2026</span> <span data-i18n="name">Олег Маковский</span> · <span data-i18n="footer.role">Веб-разработка</span></div>
             <a href="https://t.me/olegi808" target="_blank" rel="noopener"><i class="bi bi-telegram me-1"></i>@olegi808</a>
         </div>
     </footer>
 
-    <button class="to-top" type="button" id="toTop" aria-label="Наверх"><i class="bi bi-arrow-up"></i></button>
+    <button class="to-top" type="button" id="toTop" data-i18n-attr="aria-label:toTop,title:toTop" aria-label="Наверх" title="Наверх"><i class="bi bi-arrow-up"></i></button>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        /* ============ Переводы ============
+           Русский текст берётся прямо из HTML, здесь только EN и KA.
+           Чтобы поправить перевод — меняйте строку по ключу (ключ = data-i18n в разметке). */
+        var I18N = {
+            en: {
+                'meta.title': 'Oleg Makovsky — Web Developer',
+                'meta.desc': 'Oleg Makovsky — web developer: MODX, WordPress, OpenCart, PHP, JavaScript, SEO. Building, improving and maintaining websites for businesses.',
+                'og.desc': 'I build websites. I solve problems. MODX, WordPress, OpenCart, PHP, SEO.',
+                'skip': 'Skip to content',
+                'navLabel': 'Main navigation',
+                'homeLabel': 'Oleg Makovsky — home',
+                'langLabel': 'Site language',
+                'menuLabel': 'Open menu',
+                'themeToDark': 'Switch to dark theme',
+                'themeToLight': 'Switch to light theme',
+                'toTop': 'Back to top',
+                'filterLabel': 'Project filter',
+                'initials': 'OM',
+                'name': 'Oleg Makovsky',
+                'nav.projects': 'Projects',
+                'nav.about': 'About',
+                'nav.contacts': 'Contact',
+                'hero.status': 'Open to interesting projects',
+                'hero.kicker': 'Web development · MODX · SEO',
+                'hero.t1': 'I build websites.',
+                'hero.t2': 'I solve problems.',
+                'hero.lead': 'Oleg Makovsky is a web developer with more than 10 years of experience. I build and maintain websites for businesses — from markup and CMS to custom features, integrations and technical optimization.',
+                'hero.cta': 'View projects',
+                'panel.kicker': 'About me in brief',
+                'panel.title': 'From idea and mockup to a working website',
+                'stat.1': 'years in web development',
+                'stat.2': 'websites for a hotel chain',
+                'stat.3': 'development and support',
+                'stat.4': 'technical optimization',
+                'projects.kicker': 'Selected work',
+                'projects.title': 'Projects I have worked on',
+                'projects.note': 'Different industries and tasks: from hotels and restaurants to catalogs, online stores and corporate projects.',
+                'f.all': 'All projects',
+                'f.hospitality': 'Hotels & restaurants',
+                'f.business': 'Business & services',
+                'f.commerce': 'Catalogs & stores',
+                'f.it': 'IT projects',
+                'open': 'Visit website',
+                'p1.icon': 'OS',
+                'p1.type': 'Medicine · Services',
+                'p1.title': 'Oksana Shchepkina Dental Clinic',
+                'p1.desc': 'Clinic website: treatment areas, specialists, service pages and appointment booking forms.',
+                'p2.icon': 'ER',
+                'p2.type': 'Cars · Catalog',
+                'p2.title': 'Elektrichka.Rus',
+                'p2.desc': 'Catalog of electric and hybrid cars with filters, vehicle pages and request forms.',
+                'p3.type': 'Hotel · Hospitality',
+                'p3.desc': 'Website of a seaside SPA hotel: presentation of the hotel, its facilities and accommodation.',
+                'p4.type': 'Restaurant · Bar',
+                'p4.desc': 'Website of a rooftop bar focused on atmosphere, sea views and presenting the venue.',
+                'p5.desc': 'Commercial page of an IT division dedicated to solutions based on Astra Linux.',
+                'p6.type': 'IT · Service',
+                'p6.desc': 'IT Albion web project presenting the service and its capabilities to clients.',
+                'p7.type': 'Hotel · Gagra',
+                'p7.desc': 'Official hotel website: information about the property, accommodation and holidays for guests.',
+                'p8.icon': 'RB',
+                'p8.type': 'Online store',
+                'p8.title': 'Royal Bra Salon',
+                'p8.desc': 'Commercial website with a product catalog and user flows for choosing and ordering.',
+                'p9.icon': 'K',
+                'p9.type': 'Services · Dry cleaning',
+                'p9.title': 'Karneliya Dry Cleaning',
+                'p9.desc': 'Website of a dry cleaning and garment care company describing its services for customers.',
+                'p10.type': 'Brand · Commerce',
+                'p10.desc': 'Commercial brand web project: product presentation, visual style and customer journeys.',
+                'about.kicker': 'How I work',
+                'about.title': 'Not just markup — the whole website',
+                'about.text': 'I can join at any stage: build a site from a design, improve an existing project, implement features, or take care of the technical side and promotion.',
+                'skill.metrica': 'Yandex Metrica',
+                's1.title': 'Website development',
+                's1.text': 'Building from designs, responsive markup, templates and custom CMS functionality.',
+                's2.title': 'Features & integrations',
+                's2.text': 'Forms, catalogs, multilingual support, calendars and custom logic for the task.',
+                's3.title': 'Support & optimization',
+                's3.text': 'Bug fixes, updates, migrations, hosting, security and performance.',
+                's4.title': 'Technical SEO',
+                's4.text': 'Keyword research, indexing, technical optimization, analytics and site structure.',
+                'contact.kicker': 'Have a project?',
+                'contact.title': 'Let’s discuss your project',
+                'contact.text': 'Message me — we’ll discuss the task, timeline and possible solutions.',
+                'contact.btn': 'Message me on Telegram',
+                'footer.role': 'Web development'
+            },
+            ka: {
+                'meta.title': 'ოლეგ მაკოვსკი — ვებ-დეველოპერი',
+                'meta.desc': 'ოლეგ მაკოვსკი — ვებ-დეველოპერი: MODX, WordPress, OpenCart, PHP, JavaScript, SEO. ბიზნესის საიტების შექმნა, დახვეწა და მხარდაჭერა.',
+                'og.desc': 'ვქმნი საიტებს. ვხსნი ამოცანებს. MODX, WordPress, OpenCart, PHP, SEO.',
+                'skip': 'კონტენტზე გადასვლა',
+                'navLabel': 'მთავარი ნავიგაცია',
+                'homeLabel': 'ოლეგ მაკოვსკი — მთავარი',
+                'langLabel': 'საიტის ენა',
+                'menuLabel': 'მენიუს გახსნა',
+                'themeToDark': 'მუქ თემაზე გადართვა',
+                'themeToLight': 'ღია თემაზე გადართვა',
+                'toTop': 'ზემოთ',
+                'filterLabel': 'პროექტების ფილტრი',
+                'initials': 'OM',
+                'name': 'ოლეგ მაკოვსკი',
+                'nav.projects': 'პროექტები',
+                'nav.about': 'ჩემ შესახებ',
+                'nav.contacts': 'კონტაქტი',
+                'hero.status': 'ღია ვარ საინტერესო პროექტებისთვის',
+                'hero.kicker': 'ვებ-დეველოპმენტი · MODX · SEO',
+                'hero.t1': 'ვქმნი საიტებს.',
+                'hero.t2': 'ვხსნი ამოცანებს.',
+                'hero.lead': 'ოლეგ მაკოვსკი — ვებ-დეველოპერი 10 წელზე მეტი გამოცდილებით. ვქმნი და ვემსახურები ბიზნესის საიტებს: განლაგებიდან და CMS-დან დაწყებული, არასტანდარტული ფუნქციონალით, ინტეგრაციებითა და ტექნიკური ოპტიმიზაციით დამთავრებული.',
+                'hero.cta': 'პროექტების ნახვა',
+                'panel.kicker': 'მოკლედ ჩემ შესახებ',
+                'panel.title': 'იდეიდან და მაკეტიდან — მოქმედ საიტამდე',
+                'stat.1': 'წელი ვებ-დეველოპმენტში',
+                'stat.2': 'საიტი სასტუმროების ქსელისთვის',
+                'stat.3': 'შემუშავება და მხარდაჭერა',
+                'stat.4': 'ტექნიკური ოპტიმიზაცია',
+                'projects.kicker': 'რჩეული ნამუშევრები',
+                'projects.title': 'პროექტები, რომლებზეც ვიმუშავე',
+                'projects.note': 'სხვადასხვა სფერო და ამოცანა: სასტუმროებიდან და რესტორნებიდან დაწყებული, კატალოგებით, ონლაინ მაღაზიებითა და კორპორაციული პროექტებით დამთავრებული.',
+                'f.all': 'ყველა პროექტი',
+                'f.hospitality': 'სასტუმროები და რესტორნები',
+                'f.business': 'ბიზნესი და მომსახურება',
+                'f.commerce': 'კატალოგები და მაღაზიები',
+                'f.it': 'IT-პროექტები',
+                'open': 'საიტის ნახვა',
+                'p1.icon': 'OS',
+                'p1.type': 'მედიცინა · მომსახურება',
+                'p1.title': 'ოქსანა შჩეპკინას სტომატოლოგია',
+                'p1.desc': 'კლინიკის საიტი: მკურნალობის მიმართულებები, სპეციალისტები, მომსახურებების გვერდები და ვიზიტზე ჩაწერის ფორმები.',
+                'p2.icon': 'ER',
+                'p2.type': 'ავტომობილები · კატალოგი',
+                'p2.title': 'Elektrichka.Rus',
+                'p2.desc': 'ელექტრომობილებისა და ჰიბრიდების კატალოგი ფილტრებით, ავტომობილების გვერდებითა და განაცხადის ფორმებით.',
+                'p3.type': 'სასტუმრო · Hospitality',
+                'p3.desc': 'ზღვისპირა SPA-სასტუმროს საიტი: სასტუმროს, ინფრასტრუქტურისა და განთავსების პრეზენტაცია.',
+                'p4.type': 'რესტორანი · ბარი',
+                'p4.desc': 'Rooftop-ბარის საიტი აქცენტით ატმოსფეროზე, ზღვის ხედსა და სივრცის წარდგენაზე.',
+                'p5.desc': 'IT-მიმართულების კომერციული გვერდი, რომელიც ეძღვნება Astra Linux-ზე დაფუძნებულ გადაწყვეტილებებს.',
+                'p6.type': 'IT · სერვისი',
+                'p6.desc': 'IT Albion-ის ვებ-პროექტი სერვისისა და მისი შესაძლებლობების კლიენტებისთვის წარსადგენად.',
+                'p7.type': 'სასტუმრო · გაგრა',
+                'p7.desc': 'სასტუმროს ოფიციალური საიტი: ინფორმაცია ობიექტის, განთავსებისა და დასვენების შესახებ.',
+                'p8.icon': 'RB',
+                'p8.type': 'ონლაინ მაღაზია',
+                'p8.title': 'Royal Bra Salon',
+                'p8.desc': 'კომერციული საიტი პროდუქციის კატალოგით, შერჩევისა და შეკვეთის მოსახერხებელი სცენარებით.',
+                'p9.icon': 'K',
+                'p9.type': 'მომსახურება · ქიმწმენდა',
+                'p9.title': 'ქიმწმენდა „კარნელია“',
+                'p9.desc': 'ქიმწმენდისა და ტანსაცმლის მოვლის კომპანიის საიტი მომსახურებების აღწერით.',
+                'p10.type': 'ბრენდი · კომერცია',
+                'p10.desc': 'ბრენდის კომერციული ვებ-პროექტი: პროდუქტის წარდგენა, ვიზუალური სტილი და მომხმარებლის სცენარები.',
+                'about.kicker': 'მუშაობის მიდგომა',
+                'about.title': 'არა მხოლოდ განლაგება — მთელი საიტი',
+                'about.text': 'შემიძლია ჩავერთო ნებისმიერ ეტაპზე: ავაწყო საიტი მაკეტის მიხედვით, დავხვეწო არსებული პროექტი, შევქმნა ფუნქციონალი ან ვიზრუნო ტექნიკურ მხარესა და პოპულარიზაციაზე.',
+                'skill.metrica': 'Yandex Metrica',
+                's1.title': 'საიტების შექმნა',
+                's1.text': 'აწყობა მაკეტის მიხედვით, ადაპტიური განლაგება, შაბლონები და არასტანდარტული ფუნქციონალი CMS-ზე.',
+                's2.title': 'ფუნქციონალი და ინტეგრაციები',
+                's2.text': 'ფორმები, კატალოგები, მრავალენოვნება, კალენდრები და ამოცანაზე მორგებული ლოგიკა.',
+                's3.title': 'მხარდაჭერა და ოპტიმიზაცია',
+                's3.text': 'შეცდომების გასწორება, განახლებები, მიგრაციები, ჰოსტინგი, უსაფრთხოება და სიჩქარე.',
+                's4.title': 'ტექნიკური SEO',
+                's4.text': 'სემანტიკა, ინდექსაცია, ტექნიკური ოპტიმიზაცია, ანალიტიკა და საიტის სტრუქტურა.',
+                'contact.kicker': 'გაქვთ ამოცანა?',
+                'contact.title': 'განვიხილოთ თქვენი პროექტი',
+                'contact.text': 'მომწერეთ — განვიხილავთ ამოცანას, ვადებსა და შესაძლო გადაწყვეტებს.',
+                'contact.btn': 'მომწერეთ Telegram-ში',
+                'footer.role': 'ვებ-დეველოპმენტი'
+            }
+        };
+
         (function () {
             'use strict';
             var root = document.documentElement;
             var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var LANGS = ['ru', 'en', 'ka'];
+            var currentLang = 'ru';
 
             document.getElementById('year').textContent = new Date().getFullYear();
 
+            /* ---------- Языки ---------- */
+            // русский словарь собираем из исходной разметки
+            var metaDesc = document.querySelector('meta[name="description"]');
+            var ogTitle = document.querySelector('meta[property="og:title"]');
+            var ogDesc = document.querySelector('meta[property="og:description"]');
+            var RU = {
+                'meta.title': document.title,
+                'meta.desc': metaDesc.getAttribute('content'),
+                'og.desc': ogDesc.getAttribute('content'),
+                'themeToDark': 'Включить тёмную тему',
+                'themeToLight': 'Включить светлую тему'
+            };
+            var textEls = document.querySelectorAll('[data-i18n]');
+            var attrEls = document.querySelectorAll('[data-i18n-attr]');
+            textEls.forEach(function (el) {
+                var k = el.getAttribute('data-i18n');
+                if (!(k in RU)) RU[k] = el.textContent;
+            });
+            attrEls.forEach(function (el) {
+                el.getAttribute('data-i18n-attr').split(',').forEach(function (pair) {
+                    var p = pair.split(':');
+                    if (!(p[1] in RU)) RU[p[1]] = el.getAttribute(p[0]);
+                });
+            });
+            I18N.ru = RU;
+
+            function t(key) {
+                var dict = I18N[currentLang] || RU;
+                return key in dict ? dict[key] : RU[key];
+            }
+
+            function applyLang(lang) {
+                currentLang = LANGS.indexOf(lang) > -1 ? lang : 'ru';
+                root.setAttribute('lang', currentLang);
+                textEls.forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+                attrEls.forEach(function (el) {
+                    el.getAttribute('data-i18n-attr').split(',').forEach(function (pair) {
+                        var p = pair.split(':');
+                        el.setAttribute(p[0], t(p[1]));
+                    });
+                });
+                document.title = t('meta.title');
+                metaDesc.setAttribute('content', t('meta.desc'));
+                ogTitle.setAttribute('content', t('meta.title'));
+                ogDesc.setAttribute('content', t('og.desc'));
+                document.getElementById('langCode').textContent = currentLang.toUpperCase();
+                document.querySelectorAll('[data-lang]').forEach(function (a) {
+                    var on = a.getAttribute('data-lang') === currentLang;
+                    a.classList.toggle('active', on);
+                    if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+                });
+                updateThemeLabel();
+            }
+
+            function setUrlLang(lang) {
+                var url = new URL(location.href);
+                if (lang === 'ru') url.searchParams.delete('lang'); else url.searchParams.set('lang', lang);
+                history.replaceState(null, '', url.pathname + url.search + url.hash);
+            }
+
+            document.querySelectorAll('[data-lang]').forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var lang = a.getAttribute('data-lang');
+                    try { localStorage.setItem('lang', lang); } catch (err) {}
+                    setUrlLang(lang);
+                    if (lang === currentLang) return;
+                    if (reduceMotion) { applyLang(lang); return; }
+                    // короткое затухание при смене языка
+                    root.classList.add('lang-fading');
+                    setTimeout(function () {
+                        applyLang(lang);
+                        root.classList.remove('lang-fading');
+                    }, 200);
+                });
+            });
+
             /* ---------- Тема ---------- */
             var themeMeta = document.querySelectorAll('meta[name="theme-color"]');
+            var themeBtn = document.getElementById('themeToggle');
+            function updateThemeLabel() {
+                var label = t(root.getAttribute('data-bs-theme') === 'dark' ? 'themeToLight' : 'themeToDark');
+                themeBtn.setAttribute('aria-label', label);
+                themeBtn.setAttribute('title', label);
+            }
             function applyTheme(theme, animate) {
                 if (animate && !reduceMotion) {
                     root.classList.add('theme-anim');
@@ -951,14 +1313,16 @@
                 }
                 root.setAttribute('data-bs-theme', theme);
                 themeMeta.forEach(function (m) { m.setAttribute('content', theme === 'dark' ? '#0c1220' : '#f5f7fb'); });
-                var btn = document.getElementById('themeToggle');
-                var label = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
-                btn.setAttribute('aria-label', label);
-                btn.setAttribute('title', label);
+                updateThemeLabel();
             }
+
+            // начальный язык (определён в <head>) и снятие скрытия страницы
+            applyLang(window.__lang || 'ru');
+            root.classList.remove('i18n-pending');
+
             applyTheme(root.getAttribute('data-bs-theme'), false);
 
-            document.getElementById('themeToggle').addEventListener('click', function () {
+            themeBtn.addEventListener('click', function () {
                 var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
                 applyTheme(next, true);
                 try { localStorage.setItem('theme', next); } catch (e) {}
@@ -984,7 +1348,7 @@
                     var target = document.querySelector(hash);
                     navMenu.addEventListener('hidden.bs.collapse', function () {
                         if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-                        history.replaceState(null, '', hash);
+                        history.replaceState(null, '', location.pathname + location.search + hash);
                     }, { once: true });
                     bootstrap.Collapse.getOrCreateInstance(navMenu).hide();
                 });
