@@ -539,6 +539,48 @@
             transform: scaleX(0);
             transform-origin: left;
             transition: transform .4s ease;
+            z-index: 2;
+        }
+        /* Превью проекта: скриншот или логотип */
+        .project-card .p-thumb {
+            position: relative;
+            margin: -1.4rem -1.4rem 1.2rem;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+        .project-card .p-thumb img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform .7s cubic-bezier(.2, .8, .2, 1);
+        }
+        .project-card .p-thumb--logo {
+            display: grid;
+            place-items: center;
+            align-content: center;
+            gap: .35rem;
+            color: #fff;
+            text-align: center;
+            background:
+                linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 28px 28px,
+                linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 28px 28px,
+                linear-gradient(135deg, var(--c1), var(--c2));
+        }
+        .project-card .p-thumb--logo b {
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            font-weight: 800;
+            letter-spacing: -.02em;
+            line-height: 1;
+            transition: transform .7s cubic-bezier(.2, .8, .2, 1);
+        }
+        .project-card .p-thumb--logo small {
+            font-size: .78rem;
+            font-weight: 600;
+            opacity: .8;
         }
         .project-card .p-icon {
             width: 46px;
@@ -561,7 +603,7 @@
             color: var(--muted);
             text-align: right;
         }
-        .project-card h3 { font-size: 1.15rem; line-height: 1.3; margin: 1.25rem 0 .5rem; }
+        .project-card h3 { font-size: 1.15rem; line-height: 1.3; margin: 1rem 0 .5rem; }
         .project-card p { font-size: .92rem; color: var(--muted); margin-bottom: 1.25rem; }
         .project-card .p-link {
             margin-top: auto;
@@ -588,6 +630,8 @@
             .project-card:hover::before { transform: scaleX(1); }
             .project-card:hover .p-icon { background: var(--brand); color: #fff; transform: rotate(-6deg); }
             .project-card:hover .p-link .bi { transform: translate(3px, -3px); }
+            .project-card:hover .p-thumb img,
+            .project-card:hover .p-thumb--logo b { transform: scale(1.04); }
             .stat:hover { transform: translateY(-3px); border-color: rgba(var(--brand-rgb), .4); }
         }
 
@@ -853,12 +897,13 @@
                         <h2 class="section-title mt-2 mb-0" data-i18n="projects.title">Проекты, над которыми работал</h2>
                     </div>
                     <div class="col-lg-5 reveal" style="--d:.1s">
-                        <p class="text-muted-2 mb-0" data-i18n="projects.note">Разные отрасли и задачи: от гостиниц и ресторанов до каталогов, интернет-магазинов и корпоративных проектов.</p>
+                        <p class="text-muted-2 mb-0" data-i18n="projects.note">Разные отрасли и задачи: от гостиниц, ресторанов и застройщиков до каталогов, интернет-магазинов и корпоративных проектов.</p>
                     </div>
                 </div>
 
                 <div class="filters mb-4 reveal" role="group" data-i18n-attr="aria-label:filterLabel" aria-label="Фильтр проектов" style="--d:.15s">
                     <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"><span data-i18n="f.all">Все проекты</span><span class="count"></span></button>
+                    <button type="button" class="filter-btn" data-filter="realty" aria-pressed="false"><span data-i18n="f.realty">Застройщики</span><span class="count"></span></button>
                     <button type="button" class="filter-btn" data-filter="hospitality" aria-pressed="false"><span data-i18n="f.hospitality">Отели и рестораны</span><span class="count"></span></button>
                     <button type="button" class="filter-btn" data-filter="business" aria-pressed="false"><span data-i18n="f.business">Бизнес и услуги</span><span class="count"></span></button>
                     <button type="button" class="filter-btn" data-filter="commerce" aria-pressed="false"><span data-i18n="f.commerce">Каталоги и магазины</span><span class="count"></span></button>
@@ -866,8 +911,45 @@
                 </div>
 
                 <div class="row g-3 g-lg-4" id="projectGrid" aria-live="polite">
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="realty">
+                        <article class="project-card reveal">
+                            <div class="p-thumb"><img src="assets/projects/alisperi.webp" alt="" width="864" height="540" loading="lazy" decoding="async"></div>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">AA</span><span class="p-type" data-i18n="p11.type">Застройщик · Редизайн</span></div>
+                            <h3>Alisperi Aprebi</h3>
+                            <p data-i18n="p11.desc">Концепт редизайна сайта строительной компании «Алые Паруса»: жилые комплексы в Тбилиси, подбор квартир и 3D-туры.</p>
+                            <a class="p-link" href="https://olegi808.github.io/alisperi-redesign/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
+                        </article>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="realty">
+                        <article class="project-card reveal">
+                            <div class="p-thumb"><img src="assets/projects/tbn.webp" alt="" width="864" height="540" loading="lazy" decoding="async"></div>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">TB</span><span class="p-type" data-i18n="p12.type">Девелопер · Тбилиси</span></div>
+                            <h3>TBN Development</h3>
+                            <p data-i18n="p12.desc">Сайт девелопера многоэтажных жилых комплексов: квартиры у метро, каталог проектов, рассрочка и ипотека.</p>
+                            <a class="p-link" href="https://olegi808.github.io/tbn-site/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
+                        </article>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="realty">
+                        <article class="project-card reveal">
+                            <div class="p-thumb"><img src="assets/projects/vinci.webp" alt="" width="864" height="540" loading="lazy" decoding="async"></div>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">VD</span><span class="p-type" data-i18n="p13.type">Девелопер · Тбилиси</span></div>
+                            <h3>Vinci Development</h3>
+                            <p data-i18n="p13.desc">Сайт девелопера малоэтажного жилья в Сабуртало и Ваке: проекты, планировки и рассрочка. Три языка: RU, EN, KA.</p>
+                            <a class="p-link" href="https://olegi808.github.io/vinci-site/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
+                        </article>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="realty">
+                        <article class="project-card reveal">
+                            <div class="p-thumb"><img src="assets/projects/metro-avrasya.webp" alt="" width="864" height="540" loading="lazy" decoding="async"></div>
+                            <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">MA</span><span class="p-type" data-i18n="p14.type">Холдинг · Девелопмент</span></div>
+                            <h3>Metro Avrasya Georgia</h3>
+                            <p data-i18n="p14.desc">Концепт сайта инвестиционного холдинга: более 50 компаний в строительстве, недвижимости, туризме и транспорте.</p>
+                            <a class="p-link" href="https://olegi808.github.io/metroholding-redesign/" target="_blank" rel="noopener"><span data-i18n="open">Открыть сайт</span> <i class="bi bi-arrow-up-right"></i></a>
+                        </article>
+                    </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="business">
                         <article class="project-card reveal">
+                            <div class="p-thumb"><img src="assets/projects/dental.webp" alt="" width="864" height="540" loading="lazy" decoding="async"></div>
                             <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon" data-i18n="p1.icon">ОЩ</span><span class="p-type" data-i18n="p1.type">Медицина · Услуги</span></div>
                             <h3 data-i18n="p1.title">Стоматология Оксаны Щепкиной</h3>
                             <p data-i18n="p1.desc">Сайт клиники: направления лечения, специалисты, карточки услуг и формы записи на прием.</p>
@@ -876,6 +958,7 @@
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="commerce">
                         <article class="project-card reveal">
+                            <div class="p-thumb"><img src="assets/projects/elektrichka.webp" alt="" width="864" height="540" loading="lazy" decoding="async"></div>
                             <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon" data-i18n="p2.icon">ЭР</span><span class="p-type" data-i18n="p2.type">Автомобили · Каталог</span></div>
                             <h3 data-i18n="p2.title">Электричка.Рус</h3>
                             <p data-i18n="p2.desc">Каталог электромобилей и гибридов с фильтрами, карточками автомобилей и формами заявок.</p>
@@ -884,6 +967,7 @@
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="hospitality">
                         <article class="project-card reveal">
+                            <div class="p-thumb"><img src="assets/projects/grace-lazure.webp" alt="" width="864" height="540" loading="lazy" decoding="async"></div>
                             <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">GL</span><span class="p-type" data-i18n="p3.type">Отель · Hospitality</span></div>
                             <h3>Grace Lazure</h3>
                             <p data-i18n="p3.desc">Сайт SPA-отеля на побережье: презентация отеля, инфраструктуры и размещения.</p>
@@ -892,6 +976,7 @@
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="hospitality">
                         <article class="project-card reveal">
+                            <div class="p-thumb"><img src="assets/projects/grace-rooftop.webp" alt="" width="864" height="540" loading="lazy" decoding="async"></div>
                             <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">RT</span><span class="p-type" data-i18n="p4.type">Ресторан · Бар</span></div>
                             <h3>Grace Roof Top</h3>
                             <p data-i18n="p4.desc">Сайт rooftop-бара с акцентом на атмосферу, вид на море и презентацию площадки.</p>
@@ -900,6 +985,7 @@
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="it">
                         <article class="project-card reveal">
+                            <div class="p-thumb p-thumb--logo" style="--c1:#0b3d91;--c2:#1e88e5" aria-hidden="true"><b>Astra Linux</b><small>astra.it-albion.ru</small></div>
                             <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">AL</span><span class="p-type">IT · B2B</span></div>
                             <h3>Astra Linux — IT Albion</h3>
                             <p data-i18n="p5.desc">Коммерческая страница IT-направления, посвященная решениям на базе Astra Linux.</p>
@@ -908,6 +994,7 @@
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="it">
                         <article class="project-card reveal">
+                            <div class="p-thumb p-thumb--logo" style="--c1:#c2410c;--c2:#f59e0b" aria-hidden="true"><b>My Office</b><small>my-office.it-albion.ru</small></div>
                             <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">MO</span><span class="p-type" data-i18n="p6.type">IT · Сервис</span></div>
                             <h3>My Office</h3>
                             <p data-i18n="p6.desc">Веб-проект IT Albion для презентации сервиса и его возможностей для клиентов.</p>
@@ -916,6 +1003,7 @@
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="hospitality">
                         <article class="project-card reveal">
+                            <div class="p-thumb"><img src="assets/projects/sun-palace.webp" alt="" width="864" height="540" loading="lazy" decoding="async"></div>
                             <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">SP</span><span class="p-type" data-i18n="p7.type">Отель · Гагра</span></div>
                             <h3>Sun Palace Gagra</h3>
                             <p data-i18n="p7.desc">Официальный сайт отеля: информация об объекте, размещении и отдыхе для гостей.</p>
@@ -924,6 +1012,7 @@
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="commerce">
                         <article class="project-card reveal">
+                            <div class="p-thumb"><img src="assets/projects/bra-salon.webp" alt="" width="864" height="540" loading="lazy" decoding="async"></div>
                             <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon" data-i18n="p8.icon">КБ</span><span class="p-type" data-i18n="p8.type">Интернет-магазин</span></div>
                             <h3 data-i18n="p8.title">Королевский бра-салон</h3>
                             <p data-i18n="p8.desc">Коммерческий сайт с каталогом товаров и пользовательскими сценариями выбора и заказа.</p>
@@ -932,6 +1021,7 @@
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="business">
                         <article class="project-card reveal">
+                            <div class="p-thumb"><img src="assets/projects/karneliya.webp" alt="" width="864" height="540" loading="lazy" decoding="async"></div>
                             <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon" data-i18n="p9.icon">К</span><span class="p-type" data-i18n="p9.type">Услуги · Химчистка</span></div>
                             <h3 data-i18n="p9.title">Химчистка «Карнелия»</h3>
                             <p data-i18n="p9.desc">Сайт компании по химчистке и уходу за одеждой с описанием услуг для клиентов.</p>
@@ -940,6 +1030,7 @@
                     </div>
                     <div class="col-12 col-sm-6 col-lg-4 project-col" data-category="business">
                         <article class="project-card reveal">
+                            <div class="p-thumb p-thumb--logo" style="--c1:#134e4a;--c2:#14b8a6" aria-hidden="true"><b>MORKWA</b><small>morkwa.com</small></div>
                             <div class="d-flex justify-content-between align-items-center gap-2"><span class="p-icon">M</span><span class="p-type" data-i18n="p10.type">Бренд · Коммерция</span></div>
                             <h3>Morkwa</h3>
                             <p data-i18n="p10.desc">Коммерческий веб-проект бренда: подача продукта, визуальный стиль и сценарии для клиентов.</p>
@@ -1073,7 +1164,7 @@
                 'stat.4': 'technical optimization',
                 'projects.kicker': 'Selected work',
                 'projects.title': 'Projects I have worked on',
-                'projects.note': 'Different industries and tasks: from hotels and restaurants to catalogs, online stores and corporate projects.',
+                'projects.note': 'Different industries and tasks: from hotels, restaurants and real estate developers to catalogs, online stores and corporate projects.',
                 'f.all': 'All projects',
                 'f.hospitality': 'Hotels & restaurants',
                 'f.business': 'Business & services',
@@ -1107,6 +1198,15 @@
                 'p9.desc': 'Website of a dry cleaning and garment care company describing its services for customers.',
                 'p10.type': 'Brand · Commerce',
                 'p10.desc': 'Commercial brand web project: product presentation, visual style and customer journeys.',
+                'f.realty': 'Real estate developers',
+                'p11.type': 'Developer · Redesign',
+                'p11.desc': 'Website redesign concept for the Scarlet Sails construction company: residential complexes in Tbilisi, apartment search and 3D tours.',
+                'p12.type': 'Developer · Tbilisi',
+                'p12.desc': 'Website for a developer of high-rise residential complexes: apartments near the metro, project catalog, installments and mortgage.',
+                'p13.type': 'Developer · Tbilisi',
+                'p13.desc': 'Website for a low-rise housing developer in Saburtalo and Vake: projects, floor plans and installments. Three languages: RU, EN, KA.',
+                'p14.type': 'Holding · Development',
+                'p14.desc': 'Website concept for an investment holding: more than 50 companies in construction, real estate, tourism and transport.',
                 'about.kicker': 'How I work',
                 'about.title': 'Not just markup — the whole website',
                 'about.text': 'I can join at any stage: build a site from a design, improve an existing project, implement features, or take care of the technical side and promotion.',
@@ -1157,7 +1257,7 @@
                 'stat.4': 'ტექნიკური ოპტიმიზაცია',
                 'projects.kicker': 'რჩეული ნამუშევრები',
                 'projects.title': 'პროექტები, რომლებზეც ვიმუშავე',
-                'projects.note': 'სხვადასხვა სფერო და ამოცანა: სასტუმროებიდან და რესტორნებიდან დაწყებული, კატალოგებით, ონლაინ მაღაზიებითა და კორპორაციული პროექტებით დამთავრებული.',
+                'projects.note': 'სხვადასხვა სფერო და ამოცანა: სასტუმროებიდან, რესტორნებიდან და დეველოპერებიდან დაწყებული, კატალოგებით, ონლაინ მაღაზიებითა და კორპორაციული პროექტებით დამთავრებული.',
                 'f.all': 'ყველა პროექტი',
                 'f.hospitality': 'სასტუმროები და რესტორნები',
                 'f.business': 'ბიზნესი და მომსახურება',
@@ -1191,6 +1291,15 @@
                 'p9.desc': 'ქიმწმენდისა და ტანსაცმლის მოვლის კომპანიის საიტი მომსახურებების აღწერით.',
                 'p10.type': 'ბრენდი · კომერცია',
                 'p10.desc': 'ბრენდის კომერციული ვებ-პროექტი: პროდუქტის წარდგენა, ვიზუალური სტილი და მომხმარებლის სცენარები.',
+                'f.realty': 'დეველოპერები',
+                'p11.type': 'დეველოპერი · რედიზაინი',
+                'p11.desc': 'სამშენებლო კომპანია „ალისფერი აფრების“ საიტის რედიზაინის კონცეფცია: საცხოვრებელი კომპლექსები თბილისში, ბინების შერჩევა და 3D-ტურები.',
+                'p12.type': 'დეველოპერი · თბილისი',
+                'p12.desc': 'მრავალსართულიანი საცხოვრებელი კომპლექსების დეველოპერის საიტი: ბინები მეტროსთან, პროექტების კატალოგი, განვადება და იპოთეკა.',
+                'p13.type': 'დეველოპერი · თბილისი',
+                'p13.desc': 'დაბალსართულიანი საცხოვრებლის დეველოპერის საიტი საბურთალოსა და ვაკეში: პროექტები, გეგმარებები და განვადება. სამი ენა: RU, EN, KA.',
+                'p14.type': 'ჰოლდინგი · დეველოპმენტი',
+                'p14.desc': 'საინვესტიციო ჰოლდინგის საიტის კონცეფცია: 50-ზე მეტი კომპანია მშენებლობის, უძრავი ქონების, ტურიზმისა და ტრანსპორტის სფეროებში.',
                 'about.kicker': 'მუშაობის მიდგომა',
                 'about.title': 'არა მხოლოდ განლაგება — მთელი საიტი',
                 'about.text': 'შემიძლია ჩავერთო ნებისმიერ ეტაპზე: ავაწყო საიტი მაკეტის მიხედვით, დავხვეწო არსებული პროექტი, შევქმნა ფუნქციონალი ან ვიზრუნო ტექნიკურ მხარესა და პოპულარიზაციაზე.',
