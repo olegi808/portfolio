@@ -808,7 +808,7 @@
         }
     </style>
 </head>
-<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100" tabindex="0">
+<body>
     <script>document.documentElement.classList.add('js');</script>
     <div class="scroll-progress" aria-hidden="true"></div>
     <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-brand" href="#main" style="z-index:2000" data-i18n="skip">Перейти к содержимому</a>
@@ -1462,6 +1462,35 @@
                     bootstrap.Collapse.getOrCreateInstance(navMenu).hide();
                 });
             });
+
+            /* ---------- Подсветка пункта меню по текущей секции ---------- */
+            // Bootstrap ScrollSpy не снимал подсветку с длинной секции «Проекты»,
+            // поэтому активный пункт считаем сами: последняя секция, чей верх
+            // выше трети экрана; у самого низа страницы — последняя секция.
+            var spyLinks = Array.prototype.slice.call(navMenu.querySelectorAll('.nav-link[href^="#"]'));
+            var spySections = spyLinks.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+            var spyQueued = false;
+            function updateSpy() {
+                spyQueued = false;
+                var line = window.innerHeight * 0.35;
+                var idx = -1;
+                spySections.forEach(function (s, i) {
+                    if (s && s.getBoundingClientRect().top <= line) idx = i;
+                });
+                if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) idx = spySections.length - 1;
+                spyLinks.forEach(function (l, i) {
+                    var on = i === idx;
+                    l.classList.toggle('active', on);
+                    if (on) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
+                });
+            }
+            function queueSpy() {
+                if (!spyQueued) { spyQueued = true; requestAnimationFrame(updateSpy); }
+            }
+            window.addEventListener('scroll', queueSpy, { passive: true });
+            window.addEventListener('resize', queueSpy);
+            window.addEventListener('load', updateSpy);
+            updateSpy();
 
             /* ---------- Прокрутка: шапка, прогресс, кнопка «наверх» ---------- */
             var nav = document.getElementById('siteNav');
